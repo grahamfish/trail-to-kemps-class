@@ -10,9 +10,10 @@ An open-world 3D covered-wagon survival game on the 1848 trail from Missouri to 
 - Blizzards, avalanches and lightning.
 - Hunting with lock-on and a scoped sniper rifle.
 - River crossings and fishing.
-- Shops all along the trail.
+- Shops all along the trail, plus six towns to explore: saloons, banks, a haunted house, gold mines, hidden chests and a dance hall rhythm game.
 - A giant grizzly boss, Old Ironclaw.
 - Normal and Hard difficulty.
+- Three endings with animated cutscenes, including a high-noon shootout.
 - Low, Medium and High graphics, with Low tuned for school Chromebooks.
 
 ## Controls
