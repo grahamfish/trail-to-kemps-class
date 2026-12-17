@@ -20,7 +20,7 @@ An open-world 3D covered-wagon survival game on the 1848 trail from Missouri to 
 - Four endings: settle down in Oregon, marry Cloose, a high-noon shootout with Reid, or go to Kemps Class, where Jana sends you to detention and Mr. Morris's lecture bores you to death.
 - A scoreboard where everyone who plays can post their score, plus 25 achievements and fireworks when you make it.
 - Walk-in shops: every saloon, bank, jail, hotel, barber, blacksmith, post office, undertaker and store has a full interior with a shopkeeper. Buy goods right off the shelves, play cards, play the piano, take a bath.
-- Pranks: throw toilet paper over shop roofs (V), or ring a doorbell and ding-dong ditch. You have 30 seconds to get away or hide before the owner comes out with a shotgun.
+- Pranks: throw toilet paper over shop roofs (V), or ring a doorbell and ding-dong ditch. You have 8 seconds to get away or hide before the owner comes out with a shotgun.
 - The Moonlight Club: dance a whole three-song night with Allison (reel, waltz, then a hoedown dance-off), or one song with Jana, Kayla or Marla.
 - A giant grizzly boss named Freddy.
 - Normal and Hard difficulty.
