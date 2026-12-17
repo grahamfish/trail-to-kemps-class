@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Trail to Kemps Class</title>
-<meta name="claude:search" content="The Trail to Kemps Class: an open-world 3D covered-wagon survival game on the 1848 overland route from Missouri to Oregon, about a 30-minute journey. Huge forests and long view distances across prairie, desert and the snowy Rocky, Blue and Cascade mountains, with blizzards, avalanches and lightning. Hunt bison, elk and moose, survive bear and grizzly attacks, ford rivers, raft the Columbia and fight a giant grizzly boss, Old Ironclaw. Original low-poly western adventure in three.js with realistic-looking pioneer characters. Named shops and roadside stores, a scoped sniper rifle and animal lock-on, farms and wildflower fields, medicine, Normal and Hard difficulty, six explorable towns with saloons, banks, jails, a haunted house, gold mines and chests, a Moonlight Dance Hall rhythm game, three endings with animated cutscenes including a high-noon shootout with Reid, a much faster autopilot, Low, Medium and High graphics settings, auto-detected, with a Low mode for school Chromebooks.">
+<meta name="claude:search" content="The Trail to Kemps Class: an open-world 3D covered-wagon survival game on the 1848 overland route from Missouri to Oregon, about a 30-minute journey. Huge forests and long view distances across prairie, desert and the snowy Rocky, Blue and Cascade mountains, with blizzards, avalanches and lightning. Hunt bison, elk and moose, survive bear and grizzly attacks, ford rivers, raft the Columbia and fight a giant grizzly boss, Old Ironclaw. Original low-poly western adventure in three.js with realistic-looking pioneer characters. Named shops and roadside stores, a scoped sniper rifle and animal lock-on, farms and wildflower fields, medicine, Normal and Hard difficulty, seventeen explorable towns at every stop, including the river ports Port Kylie, Thalia's Landing, Kylie Harbor and Port Thalia with docks, keelboats and lighthouses, plus saloons, banks, jails, a haunted house, gold mines and chests, the Moonlight Club where you dance a whole three-song night with Allison ending in a dance-off, three endings with animated cutscenes including a high-noon shootout with Reid, a much faster autopilot, Low, Medium and High graphics settings, auto-detected, with a Low mode for school Chromebooks.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Rye&display=swap" rel="stylesheet">
@@ -86,7 +86,7 @@ input,select{font:inherit;font-size:16px;background:#0007;color:var(--ink);borde
 #scope{position:fixed;inset:0;pointer-events:none;z-index:3;background:radial-gradient(circle at center,#0000 0,#0000 31vmin,#000c 31.5vmin,#000 33vmin)}#scope:before,#scope:after{content:'';position:absolute;background:#000c;left:50%;top:50%}#scope:before{width:62vmin;height:2px;margin:-1px 0 0 -31vmin}#scope:after{height:62vmin;width:2px;margin:-31vmin 0 0 -1px}
 #tScope{right:30px;bottom:400px}#tGun{right:118px;bottom:400px}
 #danceHud{position:fixed;inset:0;z-index:12;pointer-events:none;color:#fff;text-shadow:0 2px 4px #000a}
-#danceHud .dwho{position:absolute;top:14px;left:50%;transform:translateX(-50%);font:28px Rye,Georgia,serif;color:var(--acc)}
+#danceHud .dwho{position:absolute;top:14px;left:50%;transform:translateX(-50%);font:clamp(18px,2.6vw,28px) Rye,Georgia,serif;color:var(--acc);white-space:nowrap}
 #danceHud .dscore{position:absolute;top:14px;right:20px;font-size:30px;font-weight:900}#danceHud .dcombo{position:absolute;top:52px;right:20px;font-size:20px;font-weight:800;color:var(--acc)}
 #danceHud .djudge{position:absolute;top:34%;left:50%;transform:translate(-50%,-50%) scale(.7);font:44px Rye,Georgia,serif;opacity:0;transition:transform .12s,opacity .12s;white-space:nowrap;max-width:94vw;text-align:center}
 #danceHud .djudge.show{opacity:1;transform:translate(-50%,-50%) scale(1)}#danceHud .djudge.good{color:#8be38a}#danceHud .djudge.bad{color:#ff7a6a}
@@ -95,6 +95,7 @@ input,select{font:inherit;font-size:16px;background:#0007;color:var(--ink);borde
 #danceHud .l0{left:0}#danceHud .l1{left:25%}#danceHud .l2{left:50%}#danceHud .l3{left:75%}
 #danceHud .drec{top:auto;bottom:10px;border:3px solid #fff9;background:#0005;color:#fffa;pointer-events:auto;cursor:pointer}#danceHud .drec.hit{background:var(--acc);color:#2a1606}
 #danceHud .dn.l0{background:#e05a8a}#danceHud .dn.l1{background:#4aa0e0}#danceHud .dn.l2{background:#5ac05a}#danceHud .dn.l3{background:#e0a030}
+#danceHud .dfun{position:absolute;top:54px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:17px;font-weight:800;color:#ffd0e0}
 #danceHud .dhelp{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:14px;opacity:.85}
 #cine{position:fixed;inset:0;z-index:12;pointer-events:none}#cine .cbar{position:absolute;left:0;right:0;height:10vh;background:#000}#cine .cbar.t{top:0}#cine .cbar.b{bottom:0}
 #cineFade{position:absolute;inset:0;background:#000;opacity:1}
@@ -219,7 +220,7 @@ input,select{font:inherit;font-size:16px;background:#0007;color:var(--ink);borde
   <button id="cScope" hidden>Scope<kbd>Z</kbd></button>
  </div>
 </div>
-<div id="danceHud" hidden><div class="dwho"></div><div class="dscore">0</div><div class="dcombo"></div><div class="djudge"></div><div class="dlanes"><div class="drec l0" data-l="0">←</div><div class="drec l1" data-l="1">↓</div><div class="drec l2" data-l="2">↑</div><div class="drec l3" data-l="3">→</div></div><div class="dhelp">Hit the arrow keys (or W A S D, or tap the circles) when the arrows reach the circles · Esc to stop</div></div>
+<div id="danceHud" hidden><div class="dwho"></div><div class="dscore">0</div><div class="dcombo"></div><div class="dfun"></div><div class="djudge"></div><div class="dlanes"><div class="drec l0" data-l="0">←</div><div class="drec l1" data-l="1">↓</div><div class="drec l2" data-l="2">↑</div><div class="drec l3" data-l="3">→</div></div><div class="dhelp">Hit the arrow keys (or W A S D, or tap the circles) when the arrows reach the circles · Esc to stop</div></div>
 <div id="cine" hidden><div class="cbar t"></div><div class="cbar b"></div><div id="cineFade"></div><div id="cineSub"></div><button id="cineSkip">Skip ▸</button><div id="cineDuel" hidden><div class="dl1"></div><div class="dl2"></div><div class="dsc"></div><div class="dh">Press SPACE, click or tap the instant it says DRAW!</div></div></div>
 <div id="touch" hidden><button id="tFire">FIRE</button><button id="tAct">USE</button><button id="tJump">JUMP</button><button id="tDash">DASH</button><button id="tAim">AIM</button><button id="tScope">SCOPE</button><button id="tGun">GUN</button></div>
 <div id="joy" hidden><i></i></div>
@@ -353,8 +354,12 @@ const PRIS=['"I stole 400 pickles. I regret nothing."','"They say I rustled catt
 const POSTERS=[['REID','Horse thief and smooth talker. Last seen on a white horse.','$500'],['BIGFOOT','Big. Hairy. Seen near rivers. Probably harmless.','$1,000'],
  ['OLD IRONCLAW','The biggest grizzly in the West. Approach at your own risk.','$2,000'],['THE PICKLE BANDIT','Stole 400 pickles from the general store.','$5']];
 const TOWNS=[{mile:250,name:'Cottonwood Crossing',side:-1,dance:1,seed:11},{mile:520,name:'Prairie Dog Flats',side:1,seed:22},{mile:715,name:'Sweetwater Gulch',side:-1,dance:1,seed:33},
- {mile:1045,name:'Bear Lake',side:-1,seed:44},{mile:1270,name:'Gold Dust',side:1,dance:1,mine:1,seed:55},{mile:1555,name:'Lone Pine',side:-1,mine:1,seed:66}];
-TOWNS.forEach(t=>{t.x=t.mile*SCALE;t.z=trailZ(t.x)+t.side*100;t.hx=125;t.hz=36;t.base=null;t.inter=[];t.npcs=[];t.fx=[]});
+ {mile:1045,name:'Bear Lake',side:-1,seed:44},{mile:1270,name:'Gold Dust',side:1,dance:1,mine:1,seed:55},{mile:1555,name:'Lone Pine',side:-1,mine:1,seed:66},
+ {mile:12,name:'Independence Square',side:1,dance:1,seed:71},{mile:315,name:'Fort Kearny Village',side:1,seed:74},{mile:651,name:'Laramie Town',side:-1,dance:1,seed:75},
+ {mile:1003,name:'Bridger Town',side:1,mine:1,seed:77},{mile:1201,name:'Fort Hall Village',side:1,dance:1,seed:78},{mile:1497,name:'Boise Town',side:-1,seed:80},{mile:1756,name:'Dalles City',side:1,dance:1,seed:81},
+ {name:'Port Kylie',port:0,side:1,dance:1,seed:72,boat:'The Kylie',light:"Kylie's Lighthouse"},{name:"Thalia's Landing",port:1,side:1,seed:73,boat:'The Thalia',light:"Thalia's Lighthouse"},
+ {name:'Kylie Harbor',port:2,side:-1,mine:1,seed:76,boat:'Kylie Belle',light:'Kylie Harbor Light'},{name:'Port Thalia',port:3,side:1,dance:1,seed:79,boat:'Thalia Rose',light:'Port Thalia Lighthouse'}];
+TOWNS.forEach(t=>{t.hx=125;if(t.port!==undefined){const r=RIVERS[t.port];t.hx=95;t.x=r.x0-150;t.mile=Math.round(t.x/SCALE)}else t.x=t.mile*SCALE;t.z=trailZ(t.x)+t.side*100;t.hz=36;t.base=null;t.inter=[];t.npcs=[];t.fx=[]});
 const townAt=(x,z,pad)=>{for(const t of TOWNS){if(Math.abs(x-t.x)<t.hx+pad&&Math.abs(z-t.z)<t.hz+pad)return t;if(Math.abs(x-t.x)<6+pad*.3){const a=Math.min(trailZ(t.x),t.z),b=Math.max(trailZ(t.x),t.z);if(z>a-pad&&z<b+pad)return t}}return null};
 let _rd=1e9,_rwl=-1e9;
 function height(x,z){
@@ -828,7 +833,7 @@ $('#bCont').onclick=()=>{AU.init();const sv=LS.get(SAVE,null);if(!sv){openTitle(
 $('#bGo').onclick=()=>{const names=[0,1,2,3,4].map(i=>($('#nm'+i).value.trim()||NAMES[i]).slice(0,14));S=newState(selProf,names,selMonth);S.hard=selHard;
  W.x=12;W.z=trailZ(12);W.h=Math.PI/2;W.speed=0;W.auto=false;resetWorldLife();$('#setup').hidden=true;startGame();
  pop("Allison's General Store",`<p>"Hi! I'm Allison. Headed for Oregon? You'll want at least <b>three yoke of oxen</b>, a good <b>1,000 pounds of food</b>, two <b>sets of clothing</b> per person and plenty of <b>bullets</b> for hunting. Spare wheels, axles and tongues have saved many a family. And grab a few bottles of <b>medicine</b>."</p><p class="small">A <b>sniper rifle</b> is $80 here, or cheaper at Cloose's Gun Shop.</p><p class="small">Watch for more shops along the trail: Cloose, Abby, Jana, Kayla, Marla and Thalia all run stores out west.</p>`,[{t:'Let\'s shop',f:()=>openStore(LM[0],true)}])};
-function helpHTML(){return `<div class="grid2"><div><b>Towns</b><p class="small">Six towns sit just off the trail. Stop, hop out (F) and walk in. Press E to go in the saloon, bank, jail, hotel and shops, ring the church bell, dig in the gold mine, sneak into the haunted house, find the hidden chest, chase chickens, talk to folks, and dance at the Moonlight Dance Hall (arrow keys or W A S D).</p></div><div><b>Driving the wagon</b><p class="small">W / S — move · A / D — steer · T — fast autopilot along the trail · drag mouse to swing the camera, wheel to zoom · F — hop out</p></div>
+function helpHTML(){return `<div class="grid2"><div><b>Towns</b><p class="small">Every stop has a whole town next to it, and the river crossings have ports (Port Kylie, Thalia's Landing, Kylie Harbor, Port Thalia) with docks, boats and lighthouses. Stop, hop out (F) and walk in. Press E to go in the saloon, bank, jail, hotel and shops, ring the church bell, dig in the gold mine, sneak into the haunted house, find the hidden chest, chase chickens, talk to folks, and dance the night away with Allison at the Moonlight Club (arrow keys or W A S D).</p></div><div><b>Driving the wagon</b><p class="small">W / S — move · A / D — steer · T — fast autopilot along the trail · drag mouse to swing the camera, wheel to zoom · F — hop out</p></div>
 <div><b>On foot</b><p class="small">WASD — walk · Shift — run · Space — jump · Q — dash · X or two-finger click — lock on to nearest animal (press again for the next one) · R — switch to sniper rifle · Z — scope · arrow keys — aim · Enter or click — fire · E by a river — fish · click to aim (mouse lock) and fire · E — butcher, read graves, pick things up · F — climb back on the wagon</p></div>
 <div><b>Surviving</b><p class="small">Tab opens the menu: supplies, pace, rations, rest, trade. Watch the weather, keep everyone fed and clothed, and rest when people get sick.</p></div>
 <div><b>The world</b><p class="small">It's all open. Drive anywhere — the trail is just fastest. Rivers must be crossed. Forts sell supplies (B). Strange things happen out west.</p></div></div>`}
@@ -1193,7 +1198,7 @@ function updateFoot(dt){
  const l=Math.hypot(fx,sx);if(l>1){fx/=l;sx/=l}const s=Math.sin(P.yaw),c=Math.cos(P.yaw);
  const h0=height(P.x,P.z),inW=_rwl>-1e8&&P.y<_rwl;const k=sp*(inW?.4:1)*(K.ShiftLeft&&S.party[0].health<20?.6:1);
  const mvx=(-s*fx+c*sx),mvz=(-c*fx-s*sx);if(l>.1){P.mx=mvx;P.mz=mvz}P.x+=mvx*k*dt+P.kx*dt;P.z+=mvz*k*dt+P.kz*dt;const kd=Math.exp(-5*dt);P.kx*=kd;P.kz*=kd;P.dcd-=dt;
- if(BOSS&&BOSS.st!=='dead'){const bx=P.x-BOSS.x,bz=P.z-BOSS.z,bd=Math.hypot(bx,bz);if(bd<8&&bd>.01){P.x=BOSS.x+bx/bd*8;P.z=BOSS.z+bz/bd*8}}P.vy-=25*dt;P.y+=P.vy*dt;let g=height(P.x,P.z);if(_rwl>-1e8)g=Math.max(g,_rwl-1.1);if(P.y<=g){P.y=g;P.vy=0;P.ground=true}
+ if(BOSS&&BOSS.st!=='dead'){const bx=P.x-BOSS.x,bz=P.z-BOSS.z,bd=Math.hypot(bx,bz);if(bd<8&&bd>.01){P.x=BOSS.x+bx/bd*8;P.z=BOSS.z+bz/bd*8}}P.vy-=25*dt;P.y+=P.vy*dt;let g=height(P.x,P.z);if(_rwl>-1e8)g=Math.max(g,_rwl-1.1);{const pd=pierAt(P.x,P.z);if(pd!==null&&P.y>=pd-.7)g=Math.max(g,pd)}if(P.y<=g){P.y=g;P.vy=0;P.ground=true}
  P.bob+=l*k*dt*1.6;P.cool-=dt;P.recoil=Math.max(0,P.recoil-dt*4);
  camera.position.set(P.x,P.y+1.7+Math.sin(P.bob)*.06*Math.min(1,l),P.z);camera.rotation.order='YXZ';camera.rotation.set(P.pitch+P.recoil*.12,P.yaw,0);
  gun.position.set(.28+Math.sin(P.bob*.5)*.012,-.3+Math.abs(Math.sin(P.bob*.5))*.012,-.55+P.recoil*.18);
@@ -1342,7 +1347,7 @@ function finishGame(how){if(S.over)return;W.speed=0;W.auto=false;const al=alive(
 function finalScore(how){S.over=true;LS.del(SAVE);exitLock();const al=alive();
  const pts=al.reduce((s,p)=>s+(p.health>70?500:p.health>45?400:p.health>20?300:200),0);
  const rows=[['Survivors ('+al.length+')',pts],['Wagon',50],['Oxen',S.oxen*4],['Spare parts',(S.wheels+S.axles+S.tongues)*2],['Clothing',S.clothes*2],['Bullets',Math.floor(S.ammo/50)],['Food',Math.floor(S.food/25)],['Cash',Math.floor(S.cash/5)]];
- if(S.hide)rows.push(['Golden buffalo hide',500]);if(S.meteor)rows.push(['Fallen star',300*S.meteor]);if(S.bigfoot)rows.push(['Sasquatch sighting',250]);if(S.ironclaw)rows.push(["Old Ironclaw's hide",1500]);if(S.reidBeat)rows.push(['Beat Reid in a shootout',1000]);if(S.danced)rows.push(['Dances ('+S.danced+')',S.danced*50]);
+ if(S.hide)rows.push(['Golden buffalo hide',500]);if(S.meteor)rows.push(['Fallen star',300*S.meteor]);if(S.bigfoot)rows.push(['Sasquatch sighting',250]);if(S.ironclaw)rows.push(["Old Ironclaw's hide",1500]);if(S.reidBeat)rows.push(['Beat Reid in a shootout',1000]);if(S.danced)rows.push(['Dances ('+S.danced+')',S.danced*50]);if(S.allisonNight)rows.push(['A whole night dancing with Allison',300]);if(S.danceChamp)rows.push(['Dance-off champions',500]);
  const base=rows.reduce((s,r)=>s+r[1],0),score=Math.round(base*S.mult);
  const lb=LS.get(SCORES,[]);const me={name:S.party[0].name,score,date:fmtDate(S.day),prof:PROF.find(p=>p.id===S.prof).name,t:Date.now()};lb.push(me);lb.sort((a,b)=>b.score-a.score);const top=lb.slice(0,10);LS.set(SCORES,top);
  const days=S.day-S.startDay;
@@ -1483,7 +1488,7 @@ function mkDanceHall(){const g=new T.Group(),red=0x8a2a22,tr=0xf0e0c0;
  g.add(mesh([{g:B(22,8,16),c:red,p:[0,4,0]},...roofPanels(22,16.6,8,4,0x4a3020),{g:B(22.6,12,.5),c:0x9a3428,p:[0,6,8.2]},{g:B(23,.5,.8),c:tr,p:[0,12.2,8.2]},
   {g:B(22,.3,3.6),c:0x5a4030,p:[0,.15,10]},...[-10.5,-3.5,3.5,10.5].map(x=>({g:B(.3,4.4,.3),c:tr,p:[x,2.2,11.6]})),{g:B(22.6,.3,4),c:0x4a3020,p:[0,4.5,10]}]));
  const door=new T.Mesh(B(5,4.6,.1),GLOW);door.position.set(0,2.4,8.5);g.add(door);for(const x of[-7,7]){const w=new T.Mesh(B(3,2,.1),GLOW);w.position.set(x,3,8.5);g.add(w)}
- const sg=new T.Mesh(new T.PlaneGeometry(16,16*160/512),new T.MeshBasicMaterial({map:signTex('MOONLIGHT DANCE HALL','Fiddle music · Dancing every night'),fog:true}));sg.position.set(0,9.4,8.5);g.add(sg);
+ const sg=new T.Mesh(new T.PlaneGeometry(16,16*160/512),new T.MeshBasicMaterial({map:signTex('MOONLIGHT CLUB','Allison dances here every night'),fog:true}));sg.position.set(0,9.4,8.5);g.add(sg);
  const cols=[0xff5050,0xffd040,0x50a0ff,0x60e060,0xff80d0];const lp=[];for(let i=0;i<26;i++){const k=i/25,x=-10.5+k*21,y=4.3-Math.sin(k*Math.PI*3)*.4;lp.push({g:SPH(.16,6,4),c:cols[i%5],p:[x,y,11.8]})}
  const lights=new T.Mesh(merge(lp),new T.MeshBasicMaterial({vertexColors:true}));g.add(lights);return g}
 function mkHaunted(){const g=new T.Group(),gr=0x5a5654,dk=0x2a2624;
@@ -1532,18 +1537,19 @@ function buildTown(t){const g=new T.Group(),rr=mulberry(t.seed*977),y=t.base,s=t
   const sg=new T.Mesh(new T.PlaneGeometry(11,11*160/512),new T.MeshStandardMaterial({map:signTex(t.name.toUpperCase(),'Welcome, travelers!'),side:T.DoubleSide,roughness:.9}));sg.position.y=5.6;arch.add(sg);at(arch,ax,az,0)}
  {const sx=t.x-16,tz0=trailZ(sx)+s*9;const sg=mkSign(t.name.toUpperCase(),'Town ahead · stop and explore');sg.position.set(sx,height(sx,tz0),tz0);sg.rotation.y=-Math.PI/2;g.add(sg)}
  const kinds=['saloon','store','bank','jail','hotel','barber','smith','under','assay','post'];for(let i=kinds.length-1;i>2;i--){const j=2+Math.floor(rr()*(i-1));[kinds[i],kinds[j]]=[kinds[j],kinds[i]]}
- const slots=[];[-96,-70,-44,-18,18,44,70,96].forEach(dx=>slots.push([dx,s]));[-96,-70,-44,44,70,96].forEach(dx=>slots.push([dx,-s]));
+ const slots=[],big=t.hx>110;(big?[-96,-70,-44,-18,18,44,70,96]:[-70,-44,-18,18,44,70]).forEach(dx=>slots.push([dx,s]));(big?[-96,-70,-44,44,70,96]:[-70,-44,44,70]).forEach(dx=>slots.push([dx,-s]));
  const centerFar=[0,s];
  slots.sort((a,b)=>Math.abs(a[0])-Math.abs(b[0]));
  slots.forEach((sl,i)=>{const [dx,rs]=sl,bx=t.x+dx,bz=t.z+rs*17,ry=rs<0?0:Math.PI,dz=t.z+rs*7.6;
   if(i>=kinds.length){const pg=mesh([...mkProps(rr,7,9),{g:B(4,.5,2),c:0xb09060,p:[0,.25,0]},{g:B(4,.5,2),c:0xa08050,p:[.3,.75,0],r:[0,.2,0]}]);at(pg,bx,bz,ry);return}
   const k=kinds[i],d=TB[k];const b=mkShop(d[0],d[1],d[2]);at(b,bx,bz,ry);townAct(t,k,bx,dz)});
- if(t.dance){const h=mkDanceHall();at(h,t.x,t.z+s*20,s<0?0:Math.PI);addTI(t,t.x,t.z+s*8.5,'go dancing at the Moonlight Dance Hall',()=>enterDance(t),5)}
+ if(t.dance){const h=mkDanceHall();at(h,t.x,t.z+s*20,s<0?0:Math.PI);addTI(t,t.x,t.z+s*8.5,'go into the Moonlight Club',()=>enterDance(t),5)}
  else{const c=mkChurch();at(c,t.x,t.z+s*21,s<0?0:Math.PI);t.bell=c.userData.bell;addTI(t,t.x,t.z+s*12.5,'ring the church bell',()=>ringBell(t),4.5)}
  const ex=t.x-t.hx+6,fx=t.x+t.hx-6;
  if(t.dance){const c=mkChurch();at(c,ex,t.z,Math.PI/2);t.bell=c.userData.bell;addTI(t,ex+8.6,t.z,'ring the church bell',()=>ringBell(t),4.5)}
  else{const h=mkHaunted();at(h,ex,t.z,Math.PI/2);t.win=h.userData.win;addTI(t,ex+6,t.z,'creep into the old house',()=>haunted(t,ex+5,t.z),4.5)}
- if(t.mine){const m=mkMine();at(m,fx,t.z,-Math.PI/2);addTI(t,fx-3,t.z,'dig for gold in the mine',()=>digGold(t),4.5)}
+ if(t.port!==undefined){const b=mkShop('HARBOR MASTER','Boats · Fishing · River news',0x5a6a7a);at(b,fx,t.z,-Math.PI/2);addTI(t,fx-9,t.z,'talk to the harbor master',()=>harborAct(t),4);buildPort(t,g);if(t.mine){const m=mkMine();at(m,t.x-40,t.z+s*34,s<0?0:Math.PI)}}
+ else if(t.mine){const m=mkMine();at(m,fx,t.z,-Math.PI/2);addTI(t,fx-3,t.z,'dig for gold in the mine',()=>digGold(t),4.5)}
  else{const h=mkHaunted();at(h,fx,t.z,-Math.PI/2);t.win2=h.userData.win;addTI(t,fx-6,t.z,'creep into the old house',()=>haunted(t,fx-5,t.z),4.5)}
  const wm=mkWindmill();at(wm,t.x-60,t.z-s*36);t.rot=wm.userData.rot;at(mkTower(),t.x+66,t.z+s*36);
  at(mkWell(),t.x+20,t.z+s*1.5);addTI(t,t.x+20,t.z+s*1.5,'toss a coin in the wishing well ($1)',()=>wishWell(t),3);
@@ -1605,60 +1611,102 @@ function updateTowns(dt){townT-=dt;const f=focusPos();if(townT<0){townT=.5;for(c
 function nearTownInter(px,pz,bd){let b=null;for(const t of TOWNS){if(Math.abs(px-t.x)>t.hx+30)continue;for(const it of t.inter){const d=Math.hypot(it.x-px,it.z-pz);if(d<(it.r||4)&&d<bd){bd=d;b=it}}}return b?{it:b,d:bd}:null}
 
 /* ================= DANCE HALL ================= */
-const DANCERS=[{n:'Allison',dress:0xb83a4a,hair:0x6a4020,shirt:0xf0e0d0,hi:'"Allison grabs your hand. "Try to keep up, partner!"',lo:['"Not bad! You only stepped on my feet twice."','"Let\'s just say you dance like you drive a wagon."'],top:'"Now THAT was dancing! Same time tomorrow?"'},
- {n:'Jana',dress:0x2a6ab0,hair:0x2a1a10,shirt:0xe8f0f8,hi:'"Jana laughs. "I hope you dance better than you fish!"',lo:['"You were great! Well. You were there."','"My grandpa has better moves, and he\'s ninety."'],top:'"Wow! You could win a contest with moves like that!"'},
- {n:'Kayla',dress:0x3a8a4a,hair:0xb08040,shirt:0xf8f0e0,hi:'"Kayla spins in a circle. "I never miss a song. Let\'s go!"',lo:['"That was fun! Let\'s practice next time."','"I\'ve got a tonic for two left feet, you know."'],top:'"Best dance partner on the whole trail!"'},
- {n:'Marla',dress:0x7a4ab0,hair:0x4a2e18,shirt:0xf0e8f0,hi:'"Marla curtsies. "I fix wagon wheels all day. Let\'s see if you can spin like one!"',lo:['"Hey, at least you didn\'t fall over."','"You wobble more than a busted axle."'],top:'"You spin better than a brand-new wagon wheel!"'}];
+const DANCERS=[{n:'Allison',dress:0xb83a4a,hair:0x6a4020,shirt:0xf0e0d0,hi:'Allison waves you over: "Finally! Let\'s dance!"',lo:['"Not bad! You only stepped on my feet twice."','"Let\'s just say you dance like you drive a wagon."'],top:'"Now THAT was dancing! Same time tomorrow?"'},
+ {n:'Jana',dress:0x2a6ab0,hair:0x2a1a10,shirt:0xe8f0f8,hi:'Jana laughs: "I hope you dance better than you fish!"',lo:['"You were great! Well. You were there."','"My grandpa has better moves, and he\'s ninety."'],top:'"Wow! You could win a contest with moves like that!"'},
+ {n:'Kayla',dress:0x3a8a4a,hair:0xb08040,shirt:0xf8f0e0,hi:'Kayla spins: "I never miss a song. Let\'s go!"',lo:['"That was fun! Let\'s practice next time."','"I\'ve got a tonic for two left feet, you know."'],top:'"Best dance partner on the whole trail!"'},
+ {n:'Marla',dress:0x7a4ab0,hair:0x4a2e18,shirt:0xf0e8f0,hi:'Marla curtsies: "Let\'s see if you can spin like a wagon wheel!"',lo:['"Hey, at least you didn\'t fall over."','"You wobble more than a busted axle."'],top:'"You spin better than a brand-new wagon wheel!"'}];
+const MEL=[587,494,392,494,587,784,740,659,587,494,440,494,523,440,370,440,392,494,587,784,880,784,740,659,587,659,740,587,494,440,392,392];
+const BAS=[196,196,262,294,196,196,294,196];
+const WAL=[392,494,587,587,494,392,440,523,659,659,523,440,494,587,784,740,659,587,523,494,440,392,392,392];
+const WBAS=[196,196,220,220,247,294,262,196];
+const HOE=MEL.map((f,i)=>i%4===3?f*1.335:f*1.122);
+const SONGS={reel:{name:'The Prairie Reel',bpm:112,len:52,half:[.22,.4],mel:MEL,step:.5,lead:'sawtooth',light:.9,bg:0x1a0f08,spot:0,ring:0,rot:1.1},
+ waltz:{name:'The Moonlight Waltz',bpm:84,len:42,half:[0,0],mel:WAL,step:1,lead:'triangle',light:.4,bg:0x0c0814,spot:1,ring:0,rot:.55,waltz:1},
+ hoedown:{name:'Hoedown Dance-Off!',bpm:136,len:68,half:[.3,.55],mel:HOE,step:.5,lead:'square',light:1.15,bg:0x24140a,spot:1,ring:1,rot:1.9}};
+const JOKES=[['Why did the ox cross the river?','"Because the ferry cost two dollars."','Allison groans... then laughs so hard she snorts.'],
+ ['What do you call a bear with no teeth?','"A gummy bear!"','Allison rolls her eyes, but she\'s grinning.'],
+ ['Why don\'t wagons ever get lonely?','"Because they always travel in a train!"','"That was terrible," Allison says. "Tell me another one."'],
+ ['How does a cowboy fix a broken wagon?','"With a little elbow grease and a lot of yelling."','Allison laughs: "That\'s exactly how Marla does it!"']];
 let DN=null,DSC=null;
-function enterDance(t){if(mode!=='foot')return;pop('Moonlight Dance Hall','<p>Lanterns glow, the fiddler is tuning up and the floor is packed. Who do you want to dance with?</p>',DANCERS.map(d=>({t:'Dance with '+d.n,f:()=>startDance(d)})).concat([{t:'Maybe later',k:'g'}]))}
-function buildDanceScene(){const sc=new T.Scene();sc.background=new T.Color(0x1a0f08);sc.fog=new T.Fog(0x1a0f08,30,60);sc.add(new T.HemisphereLight(0xffe0b0,0x40281a,.9));sc.add(new T.AmbientLight(0xffd8a0,.35));
- if(QL>0){[[-6,5,-4],[6,5,4],[0,5,-10]].forEach(p=>{const l=new T.PointLight(0xffb860,.8,24);l.position.set(...p);sc.add(l)})}
+function enterDance(t){if(mode!=='foot')return;pop('The Moonlight Club','<p>Lanterns glow, the fiddler is tuning up and the floor is packed. Over by the stage, <b>Allison</b> spots you and waves you over.</p>',
+ [{t:'Dance the night away with Allison',f:()=>startNight()}].concat(DANCERS.slice(1).map(d=>({t:'One song with '+d.n,k:'g',f:()=>startDance(d,'reel',null)}))).concat([{t:'Maybe later',k:'g'}]))}
+function buildDanceScene(){const sc=new T.Scene();sc.background=new T.Color(0x1a0f08);sc.fog=new T.Fog(0x1a0f08,30,60);const hemi=new T.HemisphereLight(0xffe0b0,0x40281a,.9);sc.add(hemi);const amb=new T.AmbientLight(0xffd8a0,.35);sc.add(amb);
+ const pls=[];if(QL>0){[[-6,5,-4],[6,5,4],[0,5,-10]].forEach(p=>{const l=new T.PointLight(0xffb860,.8,24);l.position.set(...p);sc.add(l);pls.push(l)})}
  const F=[];for(let i=0;i<18;i++)F.push({g:B(28,.2,1.6),c:i%2?0x8a5a32:0x7a4e2a,p:[0,-.1,-14+i*1.6]});
  F.push({g:B(28,8,.4),c:0x6a4020,p:[0,4,-14.6]},{g:B(28,8,.4),c:0x6a4020,p:[0,4,14.6]},{g:B(.4,8,29),c:0x6a4020,p:[-14,4,0]},{g:B(.4,8,29),c:0x6a4020,p:[14,4,0]},{g:B(12,1.2,5),c:0x5a3a20,p:[0,.6,-12]});
  for(let i=-3;i<=3;i++)F.push({g:B(28,.4,.4),c:0x4a2c14,p:[0,7.6,i*4]});for(const x of[-13.6,13.6])for(let z=-10;z<=10;z+=5)F.push({g:B(.1,1.4,1.6),c:0x1a2a40,p:[x,4,z]});
- F.push({g:B(2,1,.8),c:0x6a4020,p:[-11,.5,6]},{g:B(1,1,1),c:0x8a6040,p:[11,.5,-6]},{g:CY(.5,.5,1.2,10),c:0x7a5232,p:[12.6,.6,8]},{g:CY(.5,.5,1.2,10),c:0x7a5232,p:[12.6,.6,10]});
- sc.add(mesh(F));const lp=[];for(let i=-3;i<=3;i++)for(const x of[-8,0,8])lp.push({g:B(.4,.6,.4),c:0xffd070,p:[x,6.8,i*4]});sc.add(new T.Mesh(merge(lp),new T.MeshBasicMaterial({color:0xffd070})));
+ F.push({g:B(2,1,.8),c:0x6a4020,p:[-11,.5,6]},{g:B(6,1.1,1.2),c:0x5a3418,p:[-11,.55,10]},{g:CY(.3,.3,.5,8),c:0xe8d070,p:[-12,1.35,10]},{g:CY(.3,.3,.5,8),c:0xe8d070,p:[-10.5,1.35,10]},{g:B(1,1,1),c:0x8a6040,p:[11,.5,-6]},{g:CY(.5,.5,1.2,10),c:0x7a5232,p:[12.6,.6,8]},{g:CY(.5,.5,1.2,10),c:0x7a5232,p:[12.6,.6,10]});
+ sc.add(mesh(F));const lp=[];for(let i=-3;i<=3;i++)for(const x of[-8,0,8])lp.push({g:B(.4,.6,.4),c:0xffd070,p:[x,6.8,i*4]});const lmat=new T.MeshBasicMaterial({color:0xffd070});sc.add(new T.Mesh(merge(lp),lmat));
+ const sgn=new T.Mesh(new T.PlaneGeometry(9,9*160/512),new T.MeshBasicMaterial({map:signTex('MOONLIGHT CLUB','Allison dances here every night')}));sgn.position.set(0,5.4,-14.35);sc.add(sgn);
  const bun=[];const bc=[0xc03030,0xf0f0f0,0x3050c0];for(let i=0;i<40;i++){const k=i/39,x=-13+k*26;bun.push({g:CO(.35,.7,3),c:bc[i%3],p:[x,6.4-Math.sin(k*Math.PI)*1.2,-13.8],r:[Math.PI,0,0]})}sc.add(mesh(bun,VC,false));
+ const spot=new T.Mesh(new T.ConeGeometry(2.6,9,24,1,true),new T.MeshBasicMaterial({color:0xfff0b0,transparent:true,opacity:.14,depthWrite:false,side:T.DoubleSide}));spot.position.set(0,4.4,0);sc.add(spot);
+ const pool=new T.Mesh(new T.CircleGeometry(2.6,24),new T.MeshBasicMaterial({color:0xfff0b0,transparent:true,opacity:.22,depthWrite:false}));pool.rotation.x=-Math.PI/2;pool.position.y=.03;sc.add(pool);
  const band=[];const fid=mkHuman({shirt:0xf0e8d8,pants:0x2a2a2a,vest:0x8a2a1a,beard:true,hat:0x2a2018});fid.g.position.set(-2,1.2,-12);sc.add(fid.g);band.push(fid);
  const ban=mkHuman({shirt:0x5a6a8a,pants:0x3a2a1a,stache:true,hat:0x8a7050});ban.g.position.set(2,1.2,-12);sc.add(ban.g);band.push(ban);
  const fbody=mesh([{g:B(.22,.08,.6),c:0x8a3a10,p:[0,0,0]}]);fbody.position.set(-.1,-.55,.25);fid.lim[2].add(fbody);const bj=mesh([{g:CY(.25,.25,.08,12),c:0xe8e0d0,p:[0,0,0],r:[Math.PI/2,0,0]},{g:B(.08,.08,1),c:0x5a3a20,p:[0,0,.5]}]);bj.position.set(0,-.6,.2);ban.lim[3].add(bj);
  const crowd=[];const dc=[0x8a2a4a,0x2a5a8a,0x7a6a2a,0x5a2a7a,0x2a7a5a,0xa05a2a];for(let i=0;i<6;i++){const a=i/6*Math.PI*2,r=7;const m=mkHuman({shirt:pick([0xd8c8b0,0x6a3a2a,0x3a4a6a]),pants:0x3a3a4a,vest:rnd()<.5?0x2a2a2a:0,stache:rnd()<.5,hat:pick([0x3a2a1a,0x6a5034])});
   const w=mkHuman({shirt:0xf0e8e0,pants:0x3a2a1a,dress:dc[i],bonnet:false,hair:pick(HAIRS)});sc.add(m.g);sc.add(w.g);crowd.push({m,w,a,r,ph:rnd()*6})}
  const you=mkHuman({shirt:0x4a6a8a,pants:0x3a3a4a,vest:0x2a2a2a,stache:true,hat:0x3a2a1a});sc.add(you.g);
- return {sc,band,crowd,you}}
-function startDance(d){exitLock();if(!DSC)DSC=buildDanceScene();const D=DSC;if(D.partner)D.sc.remove(D.partner.g);
- D.partner=mkHuman({dress:d.dress,shirt:d.shirt,hair:d.hair,bonnet:false,pants:0x3a2a1a,shawl:d.shirt});D.sc.add(D.partner.g);
- const bpm=112,beat=60/bpm,notes=[];let last=-1;const len=64;for(let b=4;b<4+len;b++){const dens=b<20?.9:b<44?1:1;if(rnd()<dens){let l=RI(0,3);if(l===last&&rnd()<.6)l=(l+RI(1,3))%4;last=l;notes.push({t:b*beat,l})}if(b>24&&rnd()<(b>48?.45:.25)){notes.push({t:(b+.5)*beat,l:RI(0,3)})}}
+ return {sc,band,crowd,you,hemi,amb,pls,spot,pool,lmat}}
+function startNight(){startDance(DANCERS[0],'reel',{songs:['reel','waltz','hoedown'],idx:0,fun:0,res:[]})}
+function startDance(d,songKey,night){exitLock();if(!DSC)DSC=buildDanceScene();const D=DSC;if(!DN||DN.d!==d){if(D.partner)D.sc.remove(D.partner.g);D.partner=mkHuman({dress:d.dress,shirt:d.shirt,hair:d.hair,bonnet:false,pants:0x3a2a1a,shawl:d.shirt});D.sc.add(D.partner.g)}
+ const song=SONGS[songKey],beat=60/song.bpm,notes=[];let last=-1;
+ for(let b=4;b<4+song.len;b++){if(song.waltz){if((b-4)%3===0||rnd()<.3){let l=RI(0,3);if(l===last)l=(l+1)%4;last=l;notes.push({t:b*beat,l})}continue}
+  if(rnd()<(b<16?.8:.95)){let l=RI(0,3);if(l===last&&rnd()<.6)l=(l+RI(1,3))%4;last=l;notes.push({t:b*beat,l})}const hp=b>4+song.len*.7?song.half[1]:b>4+song.len*.35?song.half[0]:0;if(rnd()<hp)notes.push({t:(b+.5)*beat,l:RI(0,3)})}
  const hud=$('#danceHud');hud.hidden=false;const lanes=hud.querySelector('.dlanes');lanes.querySelectorAll('.dn').forEach(n=>n.remove());notes.forEach(n=>{const e=document.createElement('div');e.className='dn l'+n.l;e.textContent=['←','↓','↑','→'][n.l];lanes.appendChild(e);n.el=e});
- hud.querySelector('.dwho').textContent='Dancing with '+d.n;
- DN={d,D,notes,beat,t:-2.2,mi:0,score:0,combo:0,best:0,hits:0,perf:0,miss:0,end:notes[notes.length-1].t+2,cam:new T.PerspectiveCamera(55,innerWidth/innerHeight,.1,200),spin:0,stumble:0,ang:0,prevMode:mode};
- mode='dance';$('#hud').hidden=true;$('#touch').hidden=true;danceMsg(d.hi,2.2)}
+ hud.querySelector('.dwho').textContent=d.n+' · '+song.name;
+ D.sc.background.set(song.bg);D.sc.fog.color.set(song.bg);D.hemi.intensity=song.light;D.amb.intensity=song.light*.4;D.pls.forEach(l=>l.intensity=song.light*.9);D.lmat.color.set(song.waltz?0x8a70c0:0xffd070);D.spot.visible=D.pool.visible=!!song.spot;
+ DN={d,D,song,night,notes,beat,t:-2.2,mi:0,score:0,combo:0,best:0,hits:0,perf:0,miss:0,end:notes[notes.length-1].t+2,cam:new T.PerspectiveCamera(55,innerWidth/innerHeight,.1,200),spin:0,stumble:0,ang:0};
+ mode='dance';$('#hud').hidden=true;$('#touch').hidden=true;$('#danceHud .dfun').textContent=night?`Song ${night.idx+1} of 3 · Allison's fun: `+'★'.repeat(Math.min(5,1+Math.floor(night.fun/20)))+'☆'.repeat(Math.max(0,4-Math.floor(night.fun/20))):'';
+ danceMsg(night?(night.idx===0?d.hi:song.waltz?'The lanterns dim. Slow and steady now...':'DANCE-OFF! The whole club is watching!'):d.hi,2.4)}
 function danceMsg(t,d=.6,cls=''){const e=$('#danceHud .djudge');e.textContent=t;e.className='djudge show '+cls;DN.msgT=d}
-const MEL=[587,494,392,494,587,784,740,659,587,494,440,494,523,440,370,440,392,494,587,784,880,784,740,659,587,659,740,587,494,440,392,392];
-const BAS=[196,196,262,294,196,196,294,196];
-function updateDance(dt){const N=DN,D=N.D;N.t+=dt;const t=N.t,beat=N.beat;
- if(AU.ctx){const now=AU.ctx.currentTime;while(true){const st=N.mi*beat/2-beat*4;if(st>t+.15||st>N.end-1)break;const at=now+Math.max(0,st-t),i=N.mi;if(i>=0){AU.tone(MEL[i%32],beat*.5,.05,'sawtooth',at);if(i%2===0)AU.tone(BAS[Math.floor(i/8)%8]/(i%4?1:2),beat*.9,.09,'triangle',at);if(i%4===2)AU.noise(.06,5000,'highpass',.03,.7,at-now);if(i%4===0)AU.noise(.12,160,'lowpass',.25,.8,at-now)}N.mi++}}
- const hitY=document.querySelector('#danceHud .drec').offsetTop,sp=300;
- for(const n of N.notes){if(n.done)continue;const y=hitY-(n.t-t)*sp;if(y<-60){n.el.style.display='none';continue}n.el.style.display='';n.el.style.transform=`translateY(${y}px)`;if(t-n.t>.2){n.done=1;n.el.style.display='none';N.miss++;N.combo=0;N.stumble=.6;danceMsg('Miss','.5','bad')}}
+function updateDance(dt){const N=DN,D=N.D,sg=N.song;N.t+=dt;const t=N.t,beat=N.beat,stp=beat*sg.step;
+ if(AU.ctx){const now=AU.ctx.currentTime;while(true){const st=N.mi*stp-beat*4;if(st>t+.15||st>N.end-1)break;const at=now+Math.max(0,st-t),i=N.mi,o=at-now;
+  if(sg.waltz){AU.tone(sg.mel[i%sg.mel.length],stp*.95,.06,'triangle',at);const bf=WBAS[Math.floor(i/3)%8];if(i%3===0)AU.tone(bf/2,stp*2.5,.1,'sine',at);else{AU.tone(bf*1.26,stp*.6,.025,'sine',at);AU.tone(bf*1.5,stp*.6,.025,'sine',at)}}
+  else{AU.tone(sg.mel[i%sg.mel.length],stp,.045,sg.lead,at);if(i%2===0)AU.tone(BAS[Math.floor(i/8)%8]/(i%4?1:2)*(sg.ring?1.122:1),beat*.9,.09,'triangle',at);if(i%4===2)AU.noise(.06,5000,'highpass',.03,.7,o);if(i%4===0)AU.noise(.12,160,'lowpass',.25,.8,o);if(sg.ring&&i%2===1)AU.noise(.05,2500,'bandpass',.05,1.2,o)}
+  N.mi++}}
+ const hitY=document.querySelector('#danceHud .drec').offsetTop,sp=sg.waltz?240:300;
+ for(const n of N.notes){if(n.done)continue;const y=hitY-(n.t-t)*sp;if(y<-60){n.el.style.display='none';continue}n.el.style.display='';n.el.style.transform=`translateY(${y}px)`;if(t-n.t>.2){n.done=1;n.el.style.display='none';N.miss++;N.combo=0;N.stumble=.6;danceMsg('Miss',.5,'bad')}}
  if(N.msgT!==undefined){N.msgT-=dt;if(N.msgT<0){$('#danceHud .djudge').className='djudge';N.msgT=undefined}}
  $('#danceHud .dscore').textContent=Math.round(N.score);$('#danceHud .dcombo').textContent=N.combo>2?N.combo+' combo!':'';
- const bp=(t/beat)%1,bob=Math.abs(Math.sin(t/beat*Math.PI));N.ang+=dt*(t>0?1.1:.2);N.spin=Math.max(0,N.spin-dt*1.5);N.stumble=Math.max(0,N.stumble-dt);
- const pr=.55,ya=D.you,pa=D.partner,ca=Math.cos(N.ang),sa=Math.sin(N.ang);
- ya.g.position.set(ca*pr,bob*.12,sa*pr);pa.g.position.set(-ca*pr,bob*.12,-sa*pr);ya.g.rotation.y=Math.atan2(-ca,-sa);pa.g.rotation.y=Math.atan2(ca,sa)+N.spin*Math.PI*2;ya.g.rotation.z=N.stumble*.4*Math.sin(t*20);
- for(const h of[ya,pa]){const k=Math.sin(t/beat*Math.PI*2);h.lim[0].rotation.x=k*.5;h.lim[1].rotation.x=-k*.5;h.lim[2].rotation.x=-1.1+k*.2;h.lim[3].rotation.x=-1.1-k*.2}
- pa.lim[3].rotation.x=N.spin>0?-2.8:-1.1;
- D.crowd.forEach((c,i)=>{c.a+=dt*.25;const cx=Math.cos(c.a)*c.r,cz=Math.sin(c.a)*c.r,s2=t*2+c.ph,o=.5;c.m.g.position.set(cx+Math.cos(s2)*o,bob*.1,cz+Math.sin(s2)*o);c.w.g.position.set(cx-Math.cos(s2)*o,bob*.1,cz-Math.sin(s2)*o);c.m.g.rotation.y=Math.atan2(-Math.cos(s2),-Math.sin(s2));c.w.g.rotation.y=Math.atan2(Math.cos(s2),Math.sin(s2));
-  for(const h of[c.m,c.w]){const k=Math.sin(t/beat*Math.PI*2+i);h.lim[0].rotation.x=k*.45;h.lim[1].rotation.x=-k*.45;h.lim[2].rotation.x=-1+k*.3;h.lim[3].rotation.x=-1-k*.3}});
- D.band.forEach((b,i)=>{b.g.rotation.y=0;b.lim[2].rotation.x=-1.3+(i?0:Math.sin(t*14)*.15);b.lim[3].rotation.x=-1.2+Math.sin(t*(i?10:3))*.25;b.lim[0].rotation.x=i?0:Math.max(0,Math.sin(t/beat*Math.PI))*-.3});
- const cam=N.cam,ca2=t*.12;cam.aspect=innerWidth/innerHeight;cam.position.set(Math.sin(ca2)*6.5,2.6+Math.sin(t*.3)*.4,Math.cos(ca2)*6.5);cam.lookAt(0,1.3,0);cam.updateProjectionMatrix();
- if(t>N.end)endDance()}
+ const bob=Math.abs(Math.sin(t/beat*Math.PI/(sg.waltz?3:1)));N.ang+=dt*(t>0?sg.rot:.2);N.spin=Math.max(0,N.spin-dt*1.5);N.stumble=Math.max(0,N.stumble-dt);
+ const pr=sg.waltz?.42:.55,ya=D.you,pa=D.partner,ca=Math.cos(N.ang),sa=Math.sin(N.ang);
+ ya.g.position.set(ca*pr,bob*.1,sa*pr);pa.g.position.set(-ca*pr,bob*.1,-sa*pr);ya.g.rotation.y=Math.atan2(-ca,-sa);pa.g.rotation.y=Math.atan2(ca,sa)+N.spin*Math.PI*2;ya.g.rotation.z=N.stumble*.4*Math.sin(t*20);
+ for(const h of[ya,pa]){const k=Math.sin(t/beat*Math.PI*(sg.waltz?2/3:2));h.lim[0].rotation.x=k*(sg.waltz?.3:.5);h.lim[1].rotation.x=-k*(sg.waltz?.3:.5);h.lim[2].rotation.x=sg.waltz?-1.5:-1.1+k*.2;h.lim[3].rotation.x=sg.waltz?-.8:-1.1-k*.2}
+ pa.lim[3].rotation.x=N.spin>0?-2.8:pa.lim[3].rotation.x;
+ D.crowd.forEach((c,i)=>{if(sg.ring){const a1=i/6*Math.PI*2,a2=a1+Math.PI/6,r=5.2;c.m.g.position.set(Math.cos(a1)*r,Math.abs(Math.sin(t*4+i))*.15,Math.sin(a1)*r);c.w.g.position.set(Math.cos(a2)*r,Math.abs(Math.sin(t*4+i+1))*.15,Math.sin(a2)*r);
+   c.m.g.rotation.y=Math.atan2(-Math.cos(a1),-Math.sin(a1));c.w.g.rotation.y=Math.atan2(-Math.cos(a2),-Math.sin(a2));for(const h of[c.m,c.w]){const k=Math.sin(t/beat*Math.PI*2+i)>0?1:0;h.lim[2].rotation.set(-1.3,0,-.3*k);h.lim[3].rotation.set(-1.3,0,.3*k);h.lim[0].rotation.x=h.lim[1].rotation.x=0}return}
+  c.a+=dt*.25*sg.rot;const cx=Math.cos(c.a)*c.r,cz=Math.sin(c.a)*c.r,s2=t*2*sg.rot+c.ph,o=.5;c.m.g.position.set(cx+Math.cos(s2)*o,bob*.1,cz+Math.sin(s2)*o);c.w.g.position.set(cx-Math.cos(s2)*o,bob*.1,cz-Math.sin(s2)*o);c.m.g.rotation.y=Math.atan2(-Math.cos(s2),-Math.sin(s2));c.w.g.rotation.y=Math.atan2(Math.cos(s2),Math.sin(s2));
+  for(const h of[c.m,c.w]){const k=Math.sin(t/beat*Math.PI*2+i);h.lim[2].rotation.set(-1+k*.3,0,0);h.lim[3].rotation.set(-1-k*.3,0,0);h.lim[0].rotation.x=k*.45;h.lim[1].rotation.x=-k*.45}});
+ D.band.forEach((b,i)=>{b.lim[2].rotation.x=-1.3+(i?0:Math.sin(t*(sg.waltz?5:14))*.15);b.lim[3].rotation.x=-1.2+Math.sin(t*(i?10:3))*.25;b.lim[0].rotation.x=i?0:Math.max(0,Math.sin(t/beat*Math.PI))*-.3});
+ D.spot.position.x=0;D.pool.material.opacity=.18+Math.sin(t*3)*.04;
+ const cam=N.cam,ca2=t*(sg.waltz?.08:.12),cr=sg.ring?8:6.5;cam.aspect=innerWidth/innerHeight;cam.position.set(Math.sin(ca2)*cr,(sg.ring?3.4:2.6)+Math.sin(t*.3)*.4,Math.cos(ca2)*cr);cam.lookAt(0,1.3,0);cam.updateProjectionMatrix();
+ if(t>N.end)songDone()}
 function danceKey(code){const L={ArrowLeft:0,KeyA:0,ArrowDown:1,KeyS:1,ArrowUp:2,KeyW:2,ArrowRight:3,KeyD:3}[code];if(code==='Escape'){endDance(true);return}if(L===undefined)return;danceHit(L)}
 function danceHit(l){const N=DN;if(!N)return;const lane=document.querySelectorAll('#danceHud .drec')[l];if(lane){lane.classList.add('hit');setTimeout(()=>lane.classList.remove('hit'),110)}
  let best=null,bd=.21;for(const n of N.notes){if(n.done||n.l!==l)continue;const d=Math.abs(n.t-N.t);if(d<bd){bd=d;best=n}}
  if(!best){AU.tone(140,.08,.05,'square');return}best.done=1;best.el.style.display='none';N.combo++;N.best=Math.max(N.best,N.combo);N.hits++;
- if(bd<.085){N.perf++;N.score+=100*(1+N.combo/25);danceMsg('Perfect!','.5','good');if(N.combo%8===0){N.spin=1;AU.noise(.6,900,'bandpass',.18,.6)}}else{N.score+=50*(1+N.combo/25);danceMsg('Good','.5')}}
-function endDance(quit){const N=DN;if(!N)return;DN=null;$('#danceHud').hidden=true;mode='foot';$('#hud').hidden=false;$('#touch').hidden=!isTouch;
- if(quit){toast('You sneak off the dance floor.');return}const tot=N.notes.length,acc=(N.perf+(N.hits-N.perf)*.6)/tot,gr=acc>.9?'S':acc>.75?'A':acc>.55?'B':acc>.35?'C':'D',bonus={S:25,A:18,B:12,C:6,D:2}[gr];
+ if(bd<.085){N.perf++;N.score+=100*(1+N.combo/25);danceMsg('Perfect!',.5,'good');if(N.combo%8===0){N.spin=1;AU.noise(.6,900,'bandpass',.18,.6)}}else{N.score+=50*(1+N.combo/25);danceMsg('Good',.5)}}
+const gradeOf=acc=>acc>.9?'S':acc>.75?'A':acc>.55?'B':acc>.35?'C':'D';
+function songDone(){const N=DN,tot=N.notes.length,acc=(N.perf+(N.hits-N.perf)*.6)/tot,gr=gradeOf(acc);const ng=N.night;
+ if(!ng){endDance(false,{acc,gr,N});return}
+ ng.res.push({acc,gr,score:N.score,best:N.best});ng.fun+=Math.round(acc*25);ng.idx++;AU.noise(1.2,900,'bandpass',.3,.5);
+ const goNext=()=>startDance(N.d,ng.songs[ng.idx],ng);const quit=()=>finishNight();
+ if(ng.idx===1){const j=pick(JOKES);pop('Between songs',`<p>The band takes a breather. Allison fans herself: "${gr==='S'||gr==='A'?'Whew! You can really dance!':gr==='D'?'Okay, my toes need a minute.':'Not bad, partner. Not bad at all!'}"</p><p class="small">Song 1 grade: <b>${gr}</b></p>`,
+   [{t:'Get Allison a lemonade',f:()=>{ng.fun+=12;pop('Lemonade','<p>You squeeze through the crowd and come back with two cold lemonades.</p><p>Allison: "Aw, thanks! Where did you even find ice out here?"</p>',[{t:'Ask the band for a slow song',f:goNext}])}},
+    {t:'Tell Allison a joke',f:()=>{ng.fun+=10;pop('A joke',`<p><b>You:</b> "${j[0]}"</p><p><b>You:</b> ${j[1]}</p><p>${j[2]}</p>`,[{t:'Ask the band for a slow song',f:goNext}])}},
+    {t:'Ask the band for a slow song',f:goNext},{t:'Call it a night',k:'g',f:quit}])}
+ else if(ng.idx===2){pop('DANCE-OFF!',`<p>The fiddler jumps up on a chair: <b>"DANCE-OFF! Who's got the best moves in the whole territory?"</b></p><p>The crowd forms a circle. Allison grabs your hand: "Come on. We've got this!"</p><p class="small">Waltz grade: <b>${gr}</b></p>`,[{t:"Let's win this!",f:goNext},{t:'Call it a night',k:'g',f:quit}])}
+ else finishNight()}
+function finishNight(){const N=DN,ng=N.night;DN=null;$('#danceHud').hidden=true;mode='foot';$('#hud').hidden=false;$('#touch').hidden=!isTouch;
+ const res=ng.res,avg=res.length?res.reduce((s,r)=>s+r.acc,0)/res.length:0,fun=Math.min(100,Math.round(avg*60+ng.fun)),champ=res.length===3&&res[2].acc>.7;
+ const bonus=10+res.length*7+(champ?10:0);alive().forEach(p=>p.health=Math.min(100,p.health+bonus));S.danced=(S.danced||0)+res.length;if(res.length===3)S.allisonNight=1;if(champ){S.cash+=20;S.danceChamp=1}
+ const title=champ?'Dance-Off Champions!':res.length===3?'What a night!':'Good night!';
+ pop(title,`<p>${champ?'The crowd goes wild! The fiddler crowns you and Allison the <b>Dance Champions of the Trail</b>, and the band passes the hat: <b>$20 prize</b>!':res.length===3?'You danced all three songs. The crowd gives you and Allison a big round of applause.':'You head out early. Allison waves goodbye from the dance floor.'}</p>
+  <p>Allison: ${fun>=80?'"Best night on the whole trail. You\'re a great friend, you know that?"':fun>=50?'"That was so much fun! Come back and dance again sometime!"':'"Thanks for the dance! Maybe practice a little before next time?"'}</p>
+  <div class="kv">${res.map((r,i)=>`<span>${[SONGS.reel.name,SONGS.waltz.name,SONGS.hoedown.name][i]}</span><span>Grade ${r.gr} · ${Math.round(r.score)} pts</span>`).join('')}<span>Allison's fun meter</span><span>${fun}%</span></div><p class="small">Your family had a great night out. Everyone's health +${bonus}.</p>`,[{t:'Back to town'}])}
+function endDance(quit,r){const N=DN;if(!N)return;if(N.night&&!quit){finishNight();return}if(N.night&&quit&&N.night.res.length){finishNight();return}DN=null;$('#danceHud').hidden=true;mode='foot';$('#hud').hidden=false;$('#touch').hidden=!isTouch;
+ if(quit){toast('You sneak off the dance floor.');return}const tot=N.notes.length,gr=r.gr,bonus={S:25,A:18,B:12,C:6,D:2}[gr];
  alive().forEach(p=>p.health=Math.min(100,p.health+bonus));S.danced=(S.danced||0)+1;
  pop('Dance over! Grade: '+gr,`<p>${N.d.n}: ${gr==='S'||gr==='A'?N.d.top:pick(N.d.lo)}</p><div class="kv"><span>Score</span><span>${Math.round(N.score)}</span><span>Perfect steps</span><span>${N.perf} of ${tot}</span><span>Best combo</span><span>${N.best}</span><span>Missed</span><span>${N.miss}</span></div><p class="small">Your family had a great night out. Everyone's health +${bonus}.</p>`,[{t:'Back to town'}])}
 
@@ -1770,6 +1818,28 @@ function duelEnd(){const D=CS.duel,A=CS.A,sc=CS.sc,won=D.you>=2;CS.duel=null;$('
    cam:(c,k)=>camTo(c,k,V3(-20,2.4,3),V3(-19,2.6,4),V3(40,2,0)),act:(A,dt,t)=>{A.horse.g.position.x=16+t*10;gallop(A.horse,t*12);A.towns.forEach((h,i)=>{h.g.position.y=Math.abs(Math.sin(t*6+i))*.3})}}]
  :[{d:6,fadeOut:2,text:'Reid was faster. He blows the smoke off his gun, tips his hat and rides away whistling.',on:A=>{CS.fall=0},cam:(c,k)=>camTo(c,k,V3(10,3,5),V3(6,4,7),V3(-14,.6,0)),act:(A,dt,t)=>{A.you.g.rotation.z=-Math.min(1,t*1.5)*Math.PI/2;A.you.g.position.y=Math.min(1,t*1.5)*.2;if(t<1&&Math.random()<dt*10)cpart(sc,13.4,1.7,-.4,0xd8d8d8,1,.2,.8,1.2,.8)}}];
  CS.shots.push(...more);CS.done=won?()=>{S.cash+=500;S.reidBeat=1;finalScore('shootout')}:()=>{alive().forEach(p=>{if(p.lead){p.alive=false;p.cause='a shootout with Reid'}});gameOver('a shootout with Reid',W.x,W.z)};nextShot()}
+
+/* ================= PORTS ================= */
+const PIERS=[];
+function pierAt(x,z){for(const p of PIERS){if(x>p.x0&&x<p.x1&&z>p.z0&&z<p.z1)return p.y}return null}
+function mkBoat(big,name){const g=new T.Group();if(big){g.add(mesh([{g:B(3.2,1.1,11),c:0x6a4a2a,p:[0,.3,0]},{g:B(3.4,.2,11.2),c:0x4a3018,p:[0,.9,0]},{g:B(2.4,1.6,4),c:0x8a6a44,p:[0,1.8,-1]},{g:B(2.7,.2,4.4),c:0x5a3a20,p:[0,2.7,-1]},{g:CY(.12,.12,7,6),c:0x5a3a20,p:[0,4.4,2.6]},{g:B(.06,3.4,2.4),c:0xf0e8d8,p:[0,4.6,3.6]},{g:CO(.9,1.6,4),c:0x6a4a2a,p:[0,.3,6.2],r:[Math.PI/2,0,0]}]));
+  const sg=new T.Mesh(new T.PlaneGeometry(3.6,3.6*160/512),new T.MeshStandardMaterial({map:signTex(name.toUpperCase()),side:T.DoubleSide}));sg.position.set(-1.72,.45,0);sg.rotation.y=-Math.PI/2;g.add(sg)}
+ else g.add(mesh([{g:B(1,.5,5),c:0x8a5a32,p:[0,.2,0]},{g:CO(.5,1,4),c:0x8a5a32,p:[0,.2,2.9],r:[Math.PI/2,Math.PI/4,0]},{g:CO(.5,1,4),c:0x8a5a32,p:[0,.2,-2.9],r:[-Math.PI/2,Math.PI/4,0]},{g:B(.08,.08,2.4),c:0x5a3a20,p:[.6,.5,0],r:[0,.4,.3]}]));return g}
+function mkLighthouse(){const g=new T.Group();g.add(mesh([{g:CY(1.1,1.6,9,12),c:0xf4f0ea,p:[0,4.5,0]},{g:CY(1.12,1.25,1.4,12),c:0xc03030,p:[0,6.5,0]},{g:CY(1.6,1.6,.3,12),c:0x3a3a3a,p:[0,9.1,0]},{g:CO(1.2,1.4,12),c:0xc03030,p:[0,11.2,0]},{g:B(.9,1.6,.1),c:0x3a2414,p:[0,.8,1.5]}]));
+ const lamp=new T.Mesh(CY(.8,.8,1.4,10),new T.MeshBasicMaterial({color:0xfff0a0}));lamp.position.y=9.9;g.add(lamp);const beam=new T.Mesh(new T.ConeGeometry(1.4,16,10,1,true),new T.MeshBasicMaterial({color:0xfff6c0,transparent:true,opacity:.16,depthWrite:false,side:T.DoubleSide}));beam.rotation.z=Math.PI/2;beam.position.x=8;const piv=new T.Group();piv.position.y=9.9;piv.add(beam);g.add(piv);g.userData.piv=piv;return g}
+function buildPort(t,g){const r=RIVERS[t.port],s=t.side,y=t.base,pz=t.z-s*12,rx=riverX(r,pz),x0=t.x+t.hx-24,x1=rx-r.w/2+8,dy=Math.max(y,r.wl)+1.1;
+ const P=[{g:B(x1-x0,.3,4),c:0x8a6a44,p:[(x0+x1)/2,dy,pz]},{g:B(7,.3,9),c:0x8a6a44,p:[x1+2,dy,pz]}];for(let x=x0+2;x<x1+5;x+=4){const lo=Math.min(height(x,pz),r.wl)-1;for(const dz of[-1.8,1.8])P.push({g:B(.35,dy-lo,.35),c:0x4a3018,p:[x,(dy+lo)/2,pz+dz]})}
+ for(let i=0;i<7;i++)P.push(i%2?{g:CY(.45,.45,1,10),c:0x7a5232,p:[x0+6+i*2.6,dy+.65,pz+1.1]}:{g:B(.9,.9,.9),c:0x9a7a50,p:[x0+6+i*2.6,dy+.6,pz+1.1]});
+ P.push({g:B(.3,5,.3),c:0x4a3018,p:[x1+4.5,dy+2.5,pz+3.5]},{g:B(3.6,.3,.3),c:0x4a3018,p:[x1+3,dy+4.9,pz+3.5]},{g:B(.05,2.4,.05),c:0x8a8a7a,p:[x1+1.5,dy+3.6,pz+3.5]},{g:B(1,.7,1),c:0x9a7a50,p:[x1+1.5,dy+2.1,pz+3.5]});
+ g.add(mesh(P));PIERS.push({x0,x1:x1+5.5,z0:pz-2.1,z1:pz+2.1,y:dy+.15},{x0:x1-1.5,x1:x1+5.5,z0:pz-4.6,z1:pz+4.6,y:dy+.15});
+ const bt=mkBoat(1,t.boat);bt.position.set(x1+7.6,r.wl-.3,pz);g.add(bt);const cn=mkBoat(0);cn.position.set(x1+6,r.wl-.1,pz-s*9);cn.rotation.y=.3;g.add(cn);
+ t.fx.push(dt=>{bt.position.y=r.wl-.3+Math.sin(time*1.3)*.08;bt.rotation.z=Math.sin(time*.9)*.03;cn.position.y=r.wl-.1+Math.sin(time*1.7+1)*.06});
+ const lz=pz-s*20;const lh=mkLighthouse();lh.position.set(x0-2,height(x0-2,lz),lz);g.add(lh);t.fx.push(dt=>{lh.userData.piv.rotation.y+=dt*.9});
+ addTI(t,x0-2,lz+s*1.8,`climb ${t.light}`,()=>{if(once(t.name+'light')){alive().forEach(p=>p.health=Math.min(100,p.health+5));pop(t.light,`<p>You climb the spiral stairs to the top. The ${r.name} glitters below and the trail stretches west forever. Your family cheers from the dock.</p><p class="small">Everyone feels a little better.</p>`)}else toast(`The view from ${t.light} is still amazing.`)},3.5);
+ addTI(t,x1+5,pz,`look at the keelboat "${t.boat}"`,()=>pop(t.boat,`<p>A sturdy keelboat with a red-trimmed cabin. The captain tips her cap: "Named her after the prettiest port on the ${r.name}. Want to go fishing? Five dollars, and I'll find the big ones."</p>`,
+  [{t:'Go on a fishing trip ($5)',f:()=>{if(S.cash<5){toast('Not enough money.','bad');return}S.cash-=5;const n=RI(40,140);S.food+=n;S.tod=(S.tod+.06)%1;AU.splash();pop('Fishing trip',`<p>You spend the afternoon on the river and haul in <b>${n} lbs of fish</b>. The captain says you're a natural.</p>`)}},{t:'Not today',k:'g'}]),4);
+ return {x:x0-6,z:t.z}}
+function harborAct(t){const r=RIVERS[t.port];pop(t.name+' Harbor Master',`<p>A gruff old sailor looks up from a map. "Welcome to ${t.name}, finest port on the ${r.name}!"</p><p>"River's running about <b>${riverDepth(r).toFixed(1)} feet</b> deep at the crossing today. ${riverDepth(r)>3?'Too deep to ford. Take the ferry or float it careful.':'Shallow enough to ford if you go slow.'}"</p>`)}
 
 /* ================= BOOT ================= */
 async function boot(){setLoad(15,'Plotting the trail…');try{await Promise.race([document.fonts.load('50px Rye'),new Promise(r=>setTimeout(r,2500))])}catch(e){}

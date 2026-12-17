@@ -10,7 +10,9 @@ An open-world 3D covered-wagon survival game on the 1848 trail from Missouri to 
 - Blizzards, avalanches and lightning.
 - Hunting with lock-on and a scoped sniper rifle.
 - River crossings and fishing.
-- Shops all along the trail, plus six towns to explore: saloons, banks, a haunted house, gold mines, hidden chests and a dance hall rhythm game.
+- Shops all along the trail and seventeen explorable towns, one at every stop: saloons, banks, haunted houses, gold mines and hidden chests.
+- River ports Port Kylie, Thalia's Landing, Kylie Harbor and Port Thalia, with walkable docks, keelboat fishing trips and lighthouses you can climb.
+- The Moonlight Club: dance a whole three-song night with Allison (reel, waltz, then a hoedown dance-off), or one song with Jana, Kayla or Marla.
 - A giant grizzly boss, Old Ironclaw.
 - Normal and Hard difficulty.
 - Three endings with animated cutscenes, including a high-noon shootout.
