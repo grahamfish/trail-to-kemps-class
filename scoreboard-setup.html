@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Set up the scoreboard · The Trail to Kemps Class</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#20140a;color:#f4ead8;font:17px/1.5 system-ui,sans-serif}
+main{max-width:560px;padding:28px;margin:20px;background:#2e1f12;border:2px solid #ffc23d55;border-radius:16px}
+h1{margin:0 0 8px;color:#ffc23d;font-size:26px}
+button{font:inherit;font-weight:700;padding:12px 20px;border:0;border-radius:10px;background:#ffc23d;color:#20140a;cursor:pointer}
+button:disabled{opacity:.5}
+#out{margin-top:18px}
+code{display:block;word-break:break-all;background:#00000055;padding:12px;border-radius:8px;font-size:15px;user-select:all}
+.small{font-size:14px;opacity:.8}
+ol{padding-left:22px}
+</style>
+</head>
+<body>
+<main>
+<h1>Set up the shared scoreboard</h1>
+<p>You only need to do this once. Press the button and it makes a new, empty scoreboard online. Then copy the link it shows and send it to Claude, who will plug it into the game.</p>
+<button id="go">Create the scoreboard</button>
+<div id="out"></div>
+<p class="small">The scoreboard is stored for free on jsonblob.com. Anyone playing the game can add a score to it.</p>
+</main>
+<script>
+const out=document.getElementById('out'),go=document.getElementById('go');
+function show(html){out.innerHTML=html}
+go.onclick=async()=>{go.disabled=true;show('<p>Creating...</p>');
+ try{
+  const r=await fetch('https://jsonblob.com/api/jsonBlob',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({scores:[]})});
+  if(!r.ok)throw new Error('The site answered '+r.status);
+  let loc=r.headers.get('Location')||'';
+  const id=r.headers.get('X-jsonblob-id')||r.headers.get('x-jsonblob')||'';
+  if(!loc&&id)loc='https://jsonblob.com/api/jsonBlob/'+id;
+  if(loc&&!/^https?:/.test(loc))loc='https://jsonblob.com'+(loc.startsWith('/')?'':'/')+loc;
+  if(loc){loc=loc.replace(/^http:/,'https:');
+   const t=await fetch(loc,{headers:{Accept:'application/json'}});const j=await t.json();
+   if(!j||!Array.isArray(j.scores))throw new Error('The new scoreboard could not be read back');
+   show('<p><b>Done!</b> Copy this link and send it to Claude:</p><code id="link"></code><p><button id="cp">Copy the link</button></p>');
+   document.getElementById('link').textContent=loc;
+   document.getElementById('cp').onclick=()=>navigator.clipboard.writeText(loc).then(()=>document.getElementById('cp').textContent='Copied!');
+   return}
+  throw new Error('The scoreboard was made, but its address was hidden from this page');
+ }catch(e){
+  const p=document.createElement('p');p.textContent='That didn\u2019t work ('+e.message+'). This network may block jsonblob.com.';
+  show('');out.appendChild(p);
+  out.insertAdjacentHTML('beforeend','<p>You can do it by hand instead:</p><ol><li>Open <b>jsonblob.com</b> in a new tab.</li><li>Delete everything in the editor and type <code>{"scores":[]}</code></li><li>Click <b>Save</b>.</li><li>Copy the link from the address bar and send it to Claude.</li></ol>');
+  go.disabled=false}
+};
+</script>
+</body>
+</html>
