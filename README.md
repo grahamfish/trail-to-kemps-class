@@ -10,14 +10,19 @@ An open-world 3D covered-wagon survival game on the 1848 trail from Missouri to 
 - Blizzards, avalanches and lightning.
 - Hunting with lock-on and a scoped sniper rifle.
 - River crossings and fishing.
-- Shops all along the trail and seventeen explorable towns, one at every stop: saloons, banks, haunted houses, gold mines and hidden chests.
+- Shops all along the trail and eighteen explorable towns, each with its own look, landmark and houses you can knock on: saloons, banks, haunted houses, gold mines and hidden chests.
+- Telluride and Snowbird: snowy mountain towns with a gondola, a ski tram and a lodge.
+- Shoot townsfolk if you dare: they get back up, but you get a bounty and the sheriff's posse comes after you. Pay it off at any jail.
+- A real bank account: deposit, withdraw, earn interest, take a loan.
+- Oregon homestead: keep playing after you arrive. Design your farm and house, hunt, pan for gold in Kemps Creek and dig in the Lucky Strike Mine.
+- Online play with friends: one person hosts and gets a 5-letter server code, friends join with it. You see each other in the world and on the map. Once you are all in Oregon you can shoot each other, and getting knocked out just wakes you up at home.
 - River ports Port Kylie, Thalia's Landing, Kylie Harbor and Port Thalia, with walkable docks, keelboat fishing trips and lighthouses you can climb.
 - Four endings: settle down in Oregon, marry Cloose, a high-noon shootout with Reid, or go to Kemps Class, where Jana sends you to detention and Mr. Morris's lecture bores you to death.
-- A scoreboard where everyone who plays can post their score, plus 21 achievements and fireworks when you make it.
+- A scoreboard where everyone who plays can post their score, plus 25 achievements and fireworks when you make it.
 - Walk-in shops: every saloon, bank, jail, hotel, barber, blacksmith, post office, undertaker and store has a full interior with a shopkeeper. Buy goods right off the shelves, play cards, play the piano, take a bath.
 - Pranks: throw toilet paper over shop roofs (V), or ring a doorbell and ding-dong ditch. You have 30 seconds to get away or hide before the owner comes out with a shotgun.
 - The Moonlight Club: dance a whole three-song night with Allison (reel, waltz, then a hoedown dance-off), or one song with Jana, Kayla or Marla.
-- A giant grizzly boss, Old Ironclaw.
+- A giant grizzly boss named Freddy.
 - Normal and Hard difficulty.
 - Three endings with animated cutscenes, including a high-noon shootout.
 - Low, Medium and High graphics, with Low tuned for school Chromebooks.
