@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Trail to Kemps Class</title>
-<meta name="claude:search" content="The Trail to Kemps Class: an open-world 3D covered-wagon survival game on the 1848 overland route from Missouri to Oregon, about a 30-minute journey. Huge forests and long view distances across prairie, desert and the snowy Rocky, Blue and Cascade mountains, with blizzards, avalanches and lightning. Hunt bison, elk and moose, survive bear and grizzly attacks, ford rivers, raft the Columbia and fight a giant grizzly boss, Freddy. Original low-poly western adventure in three.js with realistic-looking pioneer characters. Named shops and roadside stores, a scoped sniper rifle and animal lock-on, farms and wildflower fields, medicine, Normal and Hard difficulty, eighteen different-looking towns with their own shop names, street features and a dance hall each (Abby's, Allison's, Marlo's, Carrie's and Jana's), barbers with custom haircuts, tailors, gunsmith rifle upgrades, doctors, bank and store robberies, houses you can knock on, including the snowy mountain towns Telluride and Snowbird with a gondola and a ski tram, townsfolk you can shoot (they get back up) with bounties and a sheriff's posse, a real bank account with savings and loans, an Oregon homestead where you design your own farm and house, pan for gold and dig in a mine, online play with friends using 5-letter server codes, 8 neighboring Oregon lots, a huge Oregon City and deep woods full of game, where you see each other on the map and can shoot each other once you all reach Oregon and respawn instead of dying, with walk-in shop interiors where you buy goods off the shelves, an online scoreboard, 25 achievements, four endings including a detention cutscene at Kemps Class, toilet-paper pranks and ding-dong ditching with an 8-second escape timer, including the river ports Port Kylie, Thalia's Landing, Kylie Harbor and Port Thalia with docks, keelboats and lighthouses, plus saloons, banks, jails, a haunted house, gold mines and chests, the Moonlight Club where you dance a whole three-song night with Allison ending in a dance-off, three endings with animated cutscenes including a high-noon shootout with Reid, a much faster autopilot, Low, Medium and High graphics settings, auto-detected, with a Low mode for school Chromebooks.">
+<meta name="claude:search" content="The Trail to Kemps Class: an open-world 3D covered-wagon survival game on the 1848 overland route from Missouri to Oregon, about a 30-minute journey. Huge forests and long view distances across prairie, desert and the snowy Rocky, Blue and Cascade mountains, with blizzards, avalanches and lightning. Hunt bison, elk and moose, survive bear and grizzly attacks, ford rivers, raft the Columbia and fight a giant grizzly boss, Freddy. Original low-poly western adventure in three.js with realistic-looking pioneer characters. Named shops and roadside stores, a scoped sniper rifle and animal lock-on, farms and wildflower fields, medicine, Normal and Hard difficulty, eighteen different-looking towns with their own shop names, street features and a dance hall each (Abby's, Allison's, Marlo's, Carrie's and Jana's), barbers with custom haircuts, tailors, gunsmith rifle upgrades, doctors, bank and store robberies, houses you can knock on, including the snowy mountain towns Telluride and Snowbird with a gondola and a ski tram, townsfolk you can shoot (they get back up) with bounties and a sheriff's posse, a real bank account with savings and loans, an Oregon homestead where you design your own farm and house, pan for gold and dig in a mine, online play with friends using 5-letter server codes, 8 neighboring Oregon lots, a huge Oregon City and deep woods full of game, where you see each other on the map and can shoot each other once you all reach Oregon and respawn instead of dying, with walk-in shop interiors where you buy goods off the shelves, an in-game online leaderboard that keeps every player's best run, a live list of who is playing and which servers are open, a giant Soda Springs geyser with steaming travertine terraces that can launch you into the sky, carving your name into Independence Rock, a towering Chimney Rock, solid buildings you enter only through the door, big title cards as you reach each landmark and town, 25 achievements, four endings including a detention cutscene at Kemps Class, toilet-paper pranks and ding-dong ditching with an 8-second escape timer, including the river ports Port Kylie, Thalia's Landing, Kylie Harbor and Port Thalia with docks, keelboats and lighthouses, plus saloons, banks, jails, a haunted house, gold mines and chests, the Moonlight Club where you dance a whole three-song night with Allison ending in a dance-off, three endings with animated cutscenes including a high-noon shootout with Reid, a much faster autopilot, Low, Medium and High graphics settings, auto-detected, with a Low mode for school Chromebooks.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Rye&display=swap" rel="stylesheet">
@@ -160,6 +160,7 @@ input,select{font:inherit;font-size:16px;background:#0007;color:var(--ink);borde
  #prompt{bottom:auto;top:46%;font-size:14px}#footInfo{bottom:auto;top:56%}
 }
 @media(prefers-reduced-motion:reduce){.toast{animation:none}}
+#lmBan{position:fixed;top:17%;left:0;right:0;text-align:center;z-index:8;pointer-events:none;opacity:0;color:#fff;text-shadow:0 3px 14px #000,0 0 2px #000}#lmBan b{display:block;font-family:Rye,Georgia,serif;font-size:clamp(30px,6vw,64px);letter-spacing:.06em;color:#ffe2a0}#lmBan span{font-size:18px;letter-spacing:.2em;text-transform:uppercase}#lmBan.on{animation:banr 4.6s ease forwards}@keyframes banr{0%{opacity:0;transform:translateY(-14px) scale(.96)}12%{opacity:1;transform:none}78%{opacity:1}100%{opacity:0;transform:translateY(8px)}}.livenow{margin-top:6px;color:#9fe0a0;font-weight:700}.livelist{display:flex;flex-wrap:wrap;gap:6px;width:100%;margin-top:8px}.livelist p{width:100%;margin:0}
 #netHud{position:fixed;top:190px;right:10px;z-index:6;background:#1e1408d8;border:2px solid #6ab0e0;border-radius:10px;padding:6px 10px;color:#fff;font-size:13px;pointer-events:none;max-width:230px}
 #netHud .nk{display:grid;grid-template-columns:auto auto;gap:1px 10px;margin-top:3px;font-size:12px}#netHud .nk span:nth-child(even){color:#cfe6ff;text-align:right}
 #netBtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#netBtns .code{font-size:30px;letter-spacing:4px;color:#ffd36a}#netCodeIn,#netName{font:inherit;padding:6px 8px;border-radius:8px;border:2px solid #8a6a3a;background:#fff8e8;color:#2a1a08}#netCodeIn{width:96px;text-transform:uppercase;letter-spacing:2px}
@@ -700,7 +701,7 @@ function placeLM(lm){
   const cols=[0xe8e0d0,0xa0442c,0x8a6a48,0xc8b89a,0x6e7f8a,0xb89060];
   for(let i=0;i<12;i++){const s2=i%2?1:-1,bx=x-80+i*14+rng()*5,bz=trailZ(bx)+s2*(15+rng()*4),by=height(bx,bz)-.3,w=6+rng()*4,d=8+rng()*4,h=4+rng()*3.5,c=cols[Math.floor(rng()*cols.length)],ry=s2>0?Math.PI:0;
    const sh=new T.Shape();sh.moveTo(-w/2-.4,0);sh.lineTo(w/2+.4,0);sh.lineTo(0,2.6);sh.lineTo(-w/2-.4,0);const rf=new T.ExtrudeGeometry(sh,{depth:d+.8,bevelEnabled:false});rf.translate(0,0,-(d+.8)/2);
-   const fz=s2>0?-d/2-.05:d/2+.05;
+   const fz=s2>0?-d/2-.05:d/2+.05;addBld(bx,bz,ry,w/2,d/2);
    parts.push({g:B(w,h,d),c,p:[bx-x,by+h/2,bz]},{g:rf,c:0x4a3a2e,p:[bx-x,by+h,bz]},{g:B(1.4,2.4,.1),c:0x3a2414,p:[bx-x,by+1.2,bz+fz]},{g:B(1,1,.1),c:0xf0d890,p:[bx-x+w*.3,by+h*.62,bz+fz]},{g:B(1,1,.1),c:0xf0d890,p:[bx-x-w*.3,by+h*.62,bz+fz]});
    if(i===5){parts.push({g:B(1.6,6,1.6),c:0xf2efe8,p:[bx-x,by+h+3,bz]},{g:CO(1.3,4,4),c:0x4a3a2e,p:[bx-x,by+h+8,bz],r:[0,Math.PI/4,0]})}}
   for(let i=0;i<10;i++){const bx=x-60+rng()*120,bz=trailZ(bx)+(rng()<.5?-1:1)*(9+rng()*2);parts.push({g:B(.2,1.1,.2),c:0x5a3a1c,p:[bx-x,height(bx,bz)+.5,bz]})}
@@ -715,17 +716,15 @@ function placeLM(lm){
   else{for(const [ax,az,dx2,dz2] of [[-1,-1,1,0],[-1,1,1,0],[-1,-1,0,1],[1,-1,0,1]]){for(let i=0;i<=S2/1.15;i++){const px=ax*S2/2+dx2*i*1.15,pz=az*S2/2+dz2*i*1.15;if(ax===1&&dz2===1&&Math.abs(pz)<4)continue;const hh=6+rng()*.8;parts.push({g:CY(.55,.6,hh,6),c:rng()<.5?0x7b5534:0x6c4a2c,p:[px,hh/2,pz]},{g:CO(.55,.8,6),c:0x6c4a2c,p:[px,hh+.4,pz]})}}
    [[-1,-1],[1,1]].forEach(([a,b2])=>parts.push({g:B(6.5,5,6.5),c:0x6c4a2c,p:[a*S2/2,6.5,b2*S2/2]},{g:CO(5.4,3.4,4),c:0x4a3220,p:[a*S2/2,10.7,b2*S2/2],r:[0,Math.PI/4,0]},{g:B(1,6,1),c:0x5a3a20,p:[a*S2/2,2,b2*S2/2]}))}
   parts.push({g:B(10,4,7),c:0x8a6a48,p:[-6,2,-8]},{g:B(8,3.5,7),c:0x9a7a58,p:[-8,1.75,9]},{g:CY(.15,.2,16,6),c:0xdddddd,p:[4,8,0]});
-  const fm=mesh(parts);fm.rotation.y=side*Math.PI/2;g.add(fm);
+  const fm=mesh(parts);fm.rotation.y=side*Math.PI/2;g.add(fm);{const fr=side*Math.PI/2,H=S2/2;[[-H,0,.8,H+.8],[0,-H,H+.8,.8],[0,H,H+.8,.8],[H,-H/2-2,.8,H/2-2+.8],[H,H/2+2,.8,H/2-2+.8],[-6,-8,5,3.5],[-8,9,4,3.5]].forEach(([cx,cz,hw,hd])=>addBldL(x,lm.z,fr,cx,cz,hw,hd));lmCamp(g,24,-side*24)}
   const flag=new T.Mesh(new T.PlaneGeometry(4,2.4,8,1),new T.MeshStandardMaterial({map:flagTex(),side:T.DoubleSide}));flag.position.set(6,14.6,0);fm.add(flag);
   const fp=flag.geometry.attributes.position,base=fp.array.slice();anims.push(t=>{for(let i=0;i<fp.count;i++){const xx=base[i*3];fp.setZ(i,Math.sin(t*4+xx*1.6)*.25*(xx+2)/4)}fp.needsUpdate=true});
   g.position.y=y0-.5}
- else if(lm.type==='chimney'){g.add(mesh([{g:CY(8,32,30,9),c:0xc9a27a,p:[0,13,0]},{g:CY(6.5,8,6,9),c:0xb8906a,p:[0,30,0]},{g:CY(3.2,4.5,16,7),c:0xd2ae84,p:[0,41,0]},{g:CY(2,3.2,22,7),c:0xc29a72,p:[0,60,0]},{g:CY(1.6,2,4,7),c:0xa88460,p:[0,73,0]}]));g.position.y=y0-3}
- else if(lm.type==='bluff'){const parts=[];for(let i=0;i<6;i++){const px=(rng()-.5)*170,pz=(rng()-.5)*60,r=18+rng()*26,h=35+rng()*40;parts.push({g:CY(r*.85,r*1.15,h*.5,8),c:0xc8a57a,p:[px,h*.25,pz]},{g:CY(r*.75,r*.85,h*.3,8),c:0xd9bc90,p:[px,h*.65,pz]},{g:CY(r*.7,r*.75,h*.2,8),c:0xb89268,p:[px,h*.9,pz]})}g.add(mesh(parts));g.position.y=y0-4}
- else if(lm.type==='dome'){g.add(mesh([{g:IC(1,2),c:0x938d82,s:[58,20,32]},{g:IC(5,0),c:0x8a847a,p:[50,0,18]},{g:IC(4,0),c:0x9a948a,p:[-52,0,-10]}]));g.position.y=y0-5}
- else if(lm.type==='pass'){const parts=[];for(let i=0;i<14;i++)parts.push({g:IC(.6+rng()*.6,0),c:0x8a867c,p:[(rng()-.5)*2.4,i*.32,(rng()-.5)*2.4]});g.add(mesh(parts))}
- else if(lm.type==='springs'){const parts=[];for(let i=0;i<6;i++){const px=(rng()-.5)*30,pz=(rng()-.5)*20,r=1.5+rng()*2.5;parts.push({g:CY(r+.8,r+1.4,.5,12),c:0xe8e2d0,p:[px,.1,pz]},{g:CY(r,r,.2,12),c:0x6fd8d0,p:[px,.32,pz]})}g.add(mesh(parts));
-  const bg=new T.BufferGeometry(),bp=new Float32Array(120*3);for(let i=0;i<120;i++){bp[i*3]=(rng()-.5)*30;bp[i*3+1]=rng()*2;bp[i*3+2]=(rng()-.5)*20}bg.setAttribute('position',new T.BufferAttribute(bp,3));const pts=new T.Points(bg,new T.PointsMaterial({color:0xffffff,size:.25}));g.add(pts);
-  anims.push((t,dt)=>{for(let i=0;i<120;i++){bp[i*3+1]+=dt*1.2;if(bp[i*3+1]>2.2)bp[i*3+1]=0}bg.attributes.position.needsUpdate=true})}
+ else if(lm.type==='chimney'){mkChimney(g,rng,lm)}
+ else if(lm.type==='bluff'){const parts=[];for(let i=0;i<6;i++){const px=(rng()-.5)*170,pz=(rng()-.5)*60,r=18+rng()*26,h=35+rng()*40;addCirc(x+px,lm.z+pz,r*.95);parts.push({g:CY(r*.85,r*1.15,h*.5,8),c:0xc8a57a,p:[px,h*.25,pz]},{g:CY(r*.75,r*.85,h*.3,8),c:0xd9bc90,p:[px,h*.65,pz]},{g:CY(r*.7,r*.75,h*.2,8),c:0xb89268,p:[px,h*.9,pz]})}g.add(mesh(parts));g.position.y=y0-4;lmHawks(g,100);lmCamp(g,-60,-side*(off-40))}
+ else if(lm.type==='dome'){g.add(mesh([{g:IC(1,2),c:0x938d82,s:[58,20,32]},{g:IC(5,0),c:0x8a847a,p:[50,0,18]},{g:IC(4,0),c:0x9a948a,p:[-52,0,-10]}]));g.position.y=y0-5;mkDomeExtras(g,lm)}
+ else if(lm.type==='pass'){mkPass(g,rng,lm)}
+ else if(lm.type==='springs'){mkSprings(g,rng,lm)}
  else if(lm.type==='finish'){const parts=[{g:B(1.2,10,1.2),c:0x5a3a1c,p:[0,5,-9]},{g:B(1.2,10,1.2),c:0x5a3a1c,p:[0,5,9]},{g:B(1.4,1.2,21),c:0x4a2c14,p:[0,10.2,0]}];
   for(let i=0;i<8;i++){const fx=20+i*9,fz=(i%2?1:-1)*(25+rng()*40);parts.push({g:B(8,.3,30),c:i%3?0xd8b850:0x6a9a3a,p:[fx,.15,fz]})}
   parts.push({g:B(10,6,8),c:0xa03a2a,p:[60,3,-48]},{g:CO(8,4,4),c:0x5a2a1a,p:[60,8,-48],r:[0,Math.PI/4,0]},{g:B(8,5,7),c:0xe8e0d0,p:[30,2.5,40]},{g:CO(6.5,3.5,4),c:0x4a3a2e,p:[30,6.7,40],r:[0,Math.PI/4,0]});
@@ -849,7 +848,7 @@ $('#bCont').onclick=()=>{AU.init();const sv=LS.get(SAVE,null);if(!sv){openTitle(
 $('#bGo').onclick=()=>{const names=[0,1,2,3,4].map(i=>($('#nm'+i).value.trim()||NAMES[i]).slice(0,14));S=newState(selProf,names,selMonth);S.hard=selHard;
  W.x=12;W.z=trailZ(12);W.h=Math.PI/2;W.speed=0;W.auto=false;resetWorldLife();$('#setup').hidden=true;startGame();
  pop("Allison's General Store",`<p>"Hi! I'm Allison. Headed for Oregon? You'll want at least <b>three yoke of oxen</b>, a good <b>1,000 pounds of food</b>, two <b>sets of clothing</b> per person and plenty of <b>bullets</b> for hunting. Spare wheels, axles and tongues have saved many a family. And grab a few bottles of <b>medicine</b>."</p><p class="small">A <b>sniper rifle</b> is $80 here, or cheaper at Cloose's Gun Shop.</p><p class="small">Watch for more shops along the trail: Cloose, Abby, Jana, Kayla, Marla and Thalia all run stores out west.</p>`,[{t:'Let\'s shop',f:()=>openStore(LM[0],true)}])};
-function helpHTML(){return `<div class="grid2"><div><b>Towns</b><p class="small">Every stop has a whole town next to it, and the river crossings have ports (Port Kylie, Thalia's Landing, Kylie Harbor, Port Thalia) with docks, boats and lighthouses. Stop, hop out (F) and walk in. Every saloon, bank, jail, hotel, barber, blacksmith, post office and store has a real inside you can walk around: walk up to the shelves and press E to buy things one at a time, or talk to the shopkeeper for the full price list. Ring the church bell, dig in the gold mine, sneak into the haunted house, find the hidden chest, chase chickens, talk to folks, and dance the night away with Allison at the Moonlight Club (arrow keys or W A S D).</p><b>Endings, score and achievements</b><p class="small">At the Willamette Valley you choose your ending: settle down, marry Cloose, face Reid at high noon, or go to Kemps Class (where Jana and Mr. Morris are waiting). Every run, even one that ends in a grave, gets a score you can post to the scoreboard to compare with everyone else who plays. There are 25 achievements to unlock, each worth 100 points.</p><b>Pranks</b><p class="small">General stores sell toilet paper. Outside, press <b>V</b> (or the TP button) to throw a roll over a shop's roof. Ring a shop's doorbell to ding-dong ditch it: you have just 8 seconds to get 60 yards away or hide behind another building before the owner comes out with a shotgun. Get caught on Normal and it costs you health and a doctor bill. On Hard, it kills you.</p></div><div><b>Driving the wagon</b><p class="small">W / S — move · A / D — steer · T — fast autopilot along the trail · drag mouse to swing the camera, wheel to zoom · F — hop out</p></div>
+function helpHTML(){return `<div class="grid2"><div><b>Towns</b><p class="small">Every stop has a whole town next to it, and the river crossings have ports (Port Kylie, Thalia's Landing, Kylie Harbor, Port Thalia) with docks, boats and lighthouses. Stop, hop out (F) and walk in. Every saloon, bank, jail, hotel, barber, blacksmith, post office and store has a real inside you can walk around: walk up to the shelves and press E to buy things one at a time, or talk to the shopkeeper for the full price list. Ring the church bell, dig in the gold mine, sneak into the haunted house, find the hidden chest, chase chickens, talk to folks, and dance the night away with Allison at the Moonlight Club (arrow keys or W A S D).</p><b>Endings, score and achievements</b><p class="small">At the Willamette Valley you choose your ending: settle down, marry Cloose, face Reid at high noon, or go to Kemps Class (where Jana and Mr. Morris are waiting). Every run, even one that ends in a grave, gets a score you can post to the scoreboard to compare with everyone else who plays. There are 25 achievements to unlock, each worth 100 points.</p><b>Big sights</b><p class="small">Buildings are solid now: walk up to the door and press E to go in. At <b>Soda Springs</b>, Steamboat Geyser erupts every half minute or so. Stand in the crater when it blows and it will throw you sky high. Drink the fizzy water for a little health. At <b>Independence Rock</b> you can carve your name next to everyone else's. You can climb the rock, and the springs' terraces too.</p><b>Online and scoreboard</b><p class="small">In the Claude version of the game, online play runs through the Claude page itself, so school networks can't block it, and the title screen shows how many people are playing right now. Open servers show up in the online menu with a Join button. The scoreboard is built in and keeps the best run of every player. To post scores, the person who shared the game has to give you Contributor access.</p><b>Pranks</b><p class="small">General stores sell toilet paper. Outside, press <b>V</b> (or the TP button) to throw a roll over a shop's roof. Ring a shop's doorbell to ding-dong ditch it: you have just 8 seconds to get 60 yards away or hide behind another building before the owner comes out with a shotgun. Get caught on Normal and it costs you health and a doctor bill. On Hard, it kills you.</p></div><div><b>Driving the wagon</b><p class="small">W / S — move · A / D — steer · T — fast autopilot along the trail · drag mouse to swing the camera, wheel to zoom · F — hop out</p></div>
 <div><b>On foot</b><p class="small">WASD — walk · Shift — run · Space — jump · Q — dash · X or two-finger click — lock on to nearest animal (press again for the next one) · R — switch to sniper rifle · Z — scope · arrow keys — aim · Enter or click — fire · E by a river — fish · click to aim (mouse lock) and fire · E — butcher, read graves, pick things up · F — climb back on the wagon</p></div>
 <div><b>Surviving</b><p class="small">Tab opens the menu: supplies, pace, rations, rest, trade. Watch the weather, keep everyone fed and clothed, and rest when people get sick.</p></div>
 <div><b>Townsfolk</b><p class="small">You can shoot townspeople and deputies. They get knocked down and get back up, but every one puts a $25 bounty on you and the sheriff's posse rides out. Shoot back or outrun them, then pay it off at any jail (or sit a day in a cell). Bounties expire after 3 days.</p></div>
@@ -1223,7 +1222,7 @@ function updateFoot(dt){if(IN){updateInside(dt);return}
  const l=Math.hypot(fx,sx);if(l>1){fx/=l;sx/=l}const s=Math.sin(P.yaw),c=Math.cos(P.yaw);
  const h0=height(P.x,P.z),inW=_rwl>-1e8&&P.y<_rwl;const k=sp*(inW?.4:1)*(K.ShiftLeft&&S.party[0].health<20?.6:1);
  const mvx=(-s*fx+c*sx),mvz=(-c*fx-s*sx);if(l>.1){P.mx=mvx;P.mz=mvz}P.x+=mvx*k*dt+P.kx*dt;P.z+=mvz*k*dt+P.kz*dt;const kd=Math.exp(-5*dt);P.kx*=kd;P.kz*=kd;P.dcd-=dt;
- if(BOSS&&BOSS.st!=='dead'){const bx=P.x-BOSS.x,bz=P.z-BOSS.z,bd=Math.hypot(bx,bz);if(bd<8&&bd>.01){P.x=BOSS.x+bx/bd*8;P.z=BOSS.z+bz/bd*8}}P.vy-=25*dt;P.y+=P.vy*dt;let g=height(P.x,P.z);if(_rwl>-1e8)g=Math.max(g,_rwl-1.1);{const pd=pierAt(P.x,P.z);if(pd!==null&&P.y>=pd-.7)g=Math.max(g,pd)}if(P.y<=g){P.y=g;P.vy=0;P.ground=true}rockPush();
+ if(BOSS&&BOSS.st!=='dead'){const bx=P.x-BOSS.x,bz=P.z-BOSS.z,bd=Math.hypot(bx,bz);if(bd<8&&bd>.01){P.x=BOSS.x+bx/bd*8;P.z=BOSS.z+bz/bd*8}}P.vy-=25*dt;P.y+=P.vy*dt;let g=height(P.x,P.z);if(_rwl>-1e8)g=Math.max(g,_rwl-1.1);{const pd=pierAt(P.x,P.z);if(pd!==null&&P.y>=pd-.7)g=Math.max(g,pd)}{const lg=lmGround(P.x,P.z);if(lg!==null&&P.y>=lg-3&&P.vy<=0)g=Math.max(g,lg)}if(P.y<=g){P.y=g;P.vy=0;P.ground=true}rockPush();bldPush();
  P.bob+=l*k*dt*1.6;P.cool-=dt;P.recoil=Math.max(0,P.recoil-dt*4);
  camera.position.set(P.x,P.y+1.7+Math.sin(P.bob)*.06*Math.min(1,l),P.z);camera.rotation.order='YXZ';camera.rotation.set(P.pitch+P.recoil*.12,P.yaw,0);
  gun.position.set(.28+Math.sin(P.bob*.5)*.012,-.3+Math.abs(Math.sin(P.bob*.5))*.012,-.55+P.recoil*.18);
@@ -1265,6 +1264,7 @@ function shoot(){if(IN)return;if(mode!=='foot'||P.cool>0||!S||S.over)return;if(S
 function nearInter(){if(mode!=='foot')return null;if(IN)return nearInside();let b=null,bd=4.2;
  for(const a of animals){if(!a.dead)continue;const d=Math.hypot(a.x-P.x,a.z-P.z);if(d<bd+AN[a.type].r){bd=d;b={label:`E — butcher the ${a.type==='golden'?'golden buffalo':a.type}`,act(){butcher(a)}}}}
  for(const it of inter){const d=Math.hypot(it.x-P.x,it.z-P.z);if(d<bd+1.5){bd=d;b=it}}
+ for(const it of LMI){const d=Math.hypot(it.x-P.x,it.z-P.z);if(d<(it.r||4)&&d<bd+1.5){bd=d;b=it}}
  {const ti=nearTownInter(P.x,P.z,b?bd:99);if(ti){bd=ti.d;b=ti.it}}
  {const sh=nearShopInter(P.x,P.z,b?bd:99);if(sh){bd=sh.d;b=sh.it}}
  {const oi=nearOre(P.x,P.z,b?bd:99);if(oi){bd=oi.d;b=oi.it}}
@@ -1439,7 +1439,7 @@ function drawMini(){const c=mc,s=340,f=focusPos(),sc=s/2/300;c.clearRect(0,0,s,s
 /* ================= CAMERA / WAGON VIS ================= */
 function wagonOxen(){if(!wagon)return;wagon.ox.forEach((o,i)=>o.g.visible=i<Math.max(2,Math.min(4,S.oxen)))}
 const tmpV=new T.Vector3();let camInit=false;
-function updateWagonVis(dt){rockWagon();if(!wagon)return;const hy=height(W.x,W.z);const inW=_rwl>-1e8;W.y=inW?Math.max(hy,_rwl-.7)+Math.sin(time*2.4)*.12:hy;
+function updateWagonVis(dt){rockWagon();bldWagon();if(!wagon)return;const hy=height(W.x,W.z);const inW=_rwl>-1e8;W.y=inW?Math.max(hy,_rwl-.7)+Math.sin(time*2.4)*.12:hy;
  const fx=Math.sin(W.h),fz=Math.cos(W.h);const hf=height(W.x+fx*2.2,W.z+fz*2.2),hb=height(W.x-fx*2.2,W.z-fz*2.2),hl=height(W.x+fz*1.1,W.z-fx*1.1),hr=height(W.x-fz*1.1,W.z+fx*1.1);
  W.pitch=lerp(W.pitch,inW?0:-Math.atan2(hf-hb,4.4),dt*6);const rl=inW?0:Math.atan2(hl-hr,2.2);
  if(W.spin>0){W.spin-=dt;wagon.root.rotation.y=W.h+W.spin*9;wagon.root.position.set(W.x,W.y+Math.sin(Math.min(1,W.spin/2.5)*Math.PI)*8,W.z)}else{wagon.root.rotation.y=W.h;wagon.root.position.set(W.x,W.y,W.z)}
@@ -1602,7 +1602,7 @@ function houseParts(rr,th,mtn,noFence){const w=R2(rr,7,9.5),d=R2(rr,7.5,9.5),h=R
   const segs=[[-fw/2,dx-1],[dx+1,fw/2]];for(const [a,b] of segs)if(b-a>.3)for(const y of[.45,.8])P.push({g:B(b-a,.1,.08),c:fc,p:[(a+b)/2,y,fz2]})}
  if(!mtn&&rr()<.6)for(let i=0;i<6;i++)P.push({g:B(.35,.4,.35),c:pickR(rr,[0xe05050,0xf0d040,0xd070c0,0x5aa04a,0xffffff]),p:[R2(rr,-w/2,w/2),.2,d/2+R2(rr,.5,1.2)+(i%2?3.4:0)]});
  if(mtn)for(let i=0;i<3;i++)P.push({g:SPH(R2(rr,.6,1.1),7,5),c:SNOWC,p:[R2(rr,-w/2-1,w/2+1),0,d/2+R2(rr,2.5,4)],s:[1.4,.5,1]});
- return {P,door:[dx,fz+1.3],chim:[chx,y0+h+rh+1.4,chz]}}
+ return {P,w,d,door:[dx,fz+1.3],chim:[chx,y0+h+rh+1.4,chz]}}
 const KNOCK=['A grandma opens the door, pinches your cheek, and closes it again.','Nobody is home. A cat stares at you through the window.','A kid yells "MOM! THERE\'S A STRANGER!" and slams the door.','"We already bought a wagon wheel, thank you!"',
  'A man in his pajamas says, "It is the middle of the day. Go away."','A dog barks at you for a full minute. Nobody comes.','"Selling something? No? Then come in for lemonade!" You get a glass of lemonade.','A lady opens the door, looks at your hat and says, "Nice hat." Then she closes the door.',
  'A whole family peeks at you from behind the curtains. Nobody opens the door.','"If you are here about the pickles, I did not take them."'];
@@ -1612,7 +1612,7 @@ function houseKnock(t,i,mtn){AU.noise(.07,900,'bandpass',.4);setTimeout(()=>AU.n
  toast(pick(mtn&&rnd()<.5?KNOCKM:KNOCK))}
 function townHouses(t,th,g){const rr=mulberry(t.seed*331+7),s=t.side,mtn=!!th.mtn,all=[],chims=[];const lim=t.hx-10;let n=0;
  for(const side of[s,-s]){const skip=side===s?30:16;for(let x=-lim;x<=lim+.01;x+=21){if(Math.abs(x)<skip)continue;const px=t.x+x+R2(rr,-2,2),pz=t.z+side*R2(rr,47,50),ry=side<0?0:Math.PI;
-   const noF=(side===s&&Math.abs(x-66)<11)||(side===-s&&Math.abs(x+60)<11);const H=houseParts(rr,th,mtn,noF),y=height(px,pz)-.12;xf(H.P,px,y,pz,ry,all);
+   const noF=(side===s&&Math.abs(x-66)<11)||(side===-s&&Math.abs(x+60)<11);const H=houseParts(rr,th,mtn,noF),y=height(px,pz)-.12;addBld(px,pz,ry,H.w/2+.2,H.d/2+.2);xf(H.P,px,y,pz,ry,all);
    const c=Math.cos(ry),sn=Math.sin(ry),wd=(lx,lz)=>[px+lx*c+lz*sn,pz-lx*sn+lz*c];const dp=wd(H.door[0],H.door[1]),cp=wd(H.chim[0],H.chim[2]);chims.push([cp[0],y+H.chim[1],cp[1]]);
    const i=n++;addTI(t,dp[0],dp[1],'knock on the door',()=>houseKnock(t,i,mtn),2.4)}}
  if(all.length)g.add(mesh(all));t.houses=n;let sm=0;
@@ -1967,9 +1967,9 @@ function netDrop(id){const r=NET.R[id];if(!r)return;if(r.g)scene.remove(r.g);if(
 function netTick(){if(!NET.on)return;const ing=typeof game!=='undefined'&&game&&S&&!S.over;const fp=ing?focusPos():{x:0,y:0,z:0};
  netSend({t:'st',n:NET.name,m:ing?(IN?'in':mode):'title',x:+(mode==='foot'?P.x:W.x).toFixed(2),y:+(mode==='foot'?P.y:W.y).toFixed(2),z:+(mode==='foot'?P.z:W.z).toFixed(2),yaw:+P.yaw.toFixed(3),wx:+W.x.toFixed(2),wz:+W.z.toFixed(2),wh:+W.h.toFixed(3),hp:ing?Math.round(S.party[0].health):0,mi:ing?curMile():0,or:ing&&S.oregon?1:0,pl:NET.plot||0,lk:ing&&S.look?S.look:null});
  if(ing){NET.ft++;const fh=JSON.stringify(S.farm||[]);if(NET.farmForce||fh!==NET.farmH||NET.ft%100===0){NET.farmForce=0;NET.farmH=fh;netSend({t:'farm',f:S.farm||[],pl:NET.plot||0})}}}
-function netData(d,c){if(!d||typeof d!=='object'||typeof d.t!=='string')return;
+function netData(d,c,pid){if(!d||typeof d!=='object'||typeof d.t!=='string')return;
  if(NET.host&&c){d.id=c.peer;for(const o of NET.conns)if(o!==c&&o.open)try{o.send(d)}catch(e){}}
- const id=String(d.id||'');
+ const id=String(pid||d.id||'');
  if(d.t==='full'){netStatus('That server is full ('+NETMAX+' players).','bad');toast('Server '+NET.code+' is full.','bad');netLeave(true);return}
  if(d.t==='hi'){toast(cleanName(d.n)+' joined the server!','good');NET.farmForce=1;if(NET.host&&id){const used=new Set([0,...Object.values(NET.asg)]);let i=1;while(used.has(i)&&i<8)i++;if(i>7)i=0;NET.asg[id]=i;netSend({t:'plot',to:id,i})}return}
  if(d.t==='plot'){if(d.to===NET.me){setPlot(d.i);toast('You own Lot '+((d.i|0)+1)+' in Oregon, right next to your friends.','good')}return}
@@ -2018,7 +2018,7 @@ function netLobbyBtns(){const b=document.querySelector('#netBtns');if(!b)return;
 function netLobby(back){pop('Play online with friends',`<p>One person <b>hosts a server</b> and gets a 5-letter code. Friends type that code to <b>join</b>. Everyone plays their own journey on the same map: you will see each other, your wagons and your names on the map.</p>
  <p>When <b>both</b> of you reach Oregon, you can shoot each other. Getting knocked out never ends your game: you wake up at your homestead and jump right back in.</p>
  <p><label>Your name <input id="netName" maxlength="16" value="${esc(netName())}" autocomplete="off"></label></p><div id="netBtns"></div><p id="netMsg" class="small"></p>
- <p class="small">Online play connects players directly (WebRTC). Some school or work networks block it; home Wi-Fi or a phone hotspot usually works.</p>`,[{t:back?'Back':'Close',f:back||undefined}],{wide:1,onOpen:m=>{const n=m.querySelector('#netName');n.onkeydown=e=>e.stopPropagation();netLobbyBtns();if(NET.on)netStatus('Connected.','good')}})}
+ <p class="small" id="netNote">${esc(netNoteText())}</p>`,[{t:back?'Back':'Close',f:back||undefined}],{wide:1,onOpen:m=>{const n=m.querySelector('#netName');n.onkeydown=e=>e.stopPropagation();netLobbyBtns();if(NET.on)netStatus('Connected.','good')}})}
 window.addEventListener('beforeunload',()=>{if(NET.on)netSend({t:'bye',who:NET.me})});
 /* ================= PHASE E: town variety, custom shops, clubs, solid rocks, Oregon lots ================= */
 // ---- shop names: every town names its shops differently ----
@@ -2179,6 +2179,173 @@ function netFarm(r,f,pl){r.plot=clamp(pl|0,0,7);const L=farmOK(f),hs=JSON.string
 const OREZ={deer:0,elk:0};
 function oregonSpawn(f,type){if(!S.oregon||f.x<1850*SCALE)return type;return pick(deepW(f.x,f.z)?['elk','elk','deer','deer','moose','bear','grizzly','wolf','elk','deer']:['deer','deer','elk','rabbit','squirrel','deer','elk','bear'])}
 function oreSigns(g,at){for(const [m,sd,t2] of[[1872,-1,'Elk · Moose · Bears · Wolves'],[1884,1,'Big game country'],[1900,-1,'Elk · Moose · Bears']]){const x=m*SCALE,z=trailZ(x)+sd*(sd<0?232:298);const sg=mkSign('DEEP WOODS',t2,6);at(sg,x,z,sd<0?0:Math.PI)}}
+/* ================= PHASE F: solid buildings, epic landmarks, little extras ================= */
+// ---- solid buildings: walls stop you; E at the door takes you in ----
+const BLDG=new Map(),BG=48;
+function addBld(x,z,ry,hw,hd){const c=Math.cos(ry),s=Math.sin(ry),b={x,z,c,s,hw,hd},R=Math.hypot(hw,hd)+3;
+ for(let i=Math.floor((x-R)/BG);i<=Math.floor((x+R)/BG);i++)for(let j=Math.floor((z-R)/BG);j<=Math.floor((z+R)/BG);j++){const k=i+','+j;let L=BLDG.get(k);if(!L)BLDG.set(k,L=[]);L.push(b)}return b}
+function addCirc(x,z,rad){const b={x,z,rad};for(let i=Math.floor((x-rad-3)/BG);i<=Math.floor((x+rad+3)/BG);i++)for(let j=Math.floor((z-rad-3)/BG);j<=Math.floor((z+rad+3)/BG);j++){const k=i+','+j;let L=BLDG.get(k);if(!L)BLDG.set(k,L=[]);L.push(b)}return b}
+const GRD=[];function lmGround(x,z){let best=null;for(const q of GRD){const dx=x-q.x,dz=z-q.z;if(dx*dx+dz*dz>q.R*q.R)continue;const y=q.f(dx,dz);if(y!=null&&(best==null||y>best))best=y}return best}
+function bldPushXZ(o,r){const L=BLDG.get(Math.floor(o.x/BG)+','+Math.floor(o.z/BG));if(!L)return 0;let hit=0;
+ for(const b of L){if(b.rad){const dx=o.x-b.x,dz=o.z-b.z,d=Math.hypot(dx,dz),m=b.rad+r;if(d<m&&d>.001){o.x=b.x+dx/d*m;o.z=b.z+dz/d*m;hit=1}continue}const dx=o.x-b.x,dz=o.z-b.z,lx=dx*b.c-dz*b.s,lz=dx*b.s+dz*b.c,ex=b.hw+r,ez=b.hd+r;if(Math.abs(lx)>=ex||Math.abs(lz)>=ez)continue;
+  let nx=lx,nz=lz;if(ex-Math.abs(lx)<ez-Math.abs(lz))nx=(lx<0?-1:1)*ex;else nz=(lz<0?-1:1)*ez;
+  o.x=b.x+nx*b.c+nz*b.s;o.z=b.z-nx*b.s+nz*b.c;hit=1}return hit}
+function bldPush(){if(mode!=='foot'||IN)return;bldPushXZ(P,.45)}
+function bldWagon(){if(mode!=='drive')return;if(bldPushXZ(W,2.4)&&Math.abs(W.speed)>3){W.speed*=.4;if(hurtCD<=0){toast('Bonk! The wagon hit a building.','bad');hurtCD=2}}}
+// local box (cx,cz,hw,hd) inside something placed at (x,z) turned by ry
+function addBldL(x,z,ry,cx,cz,hw,hd){const c=Math.cos(ry),s=Math.sin(ry);return addBld(x+cx*c+cz*s,z-cx*s+cz*c,ry,hw,hd)}
+// ---- landmark helpers ----
+const LMI=[];
+function softTex(){if(softTex.t)return softTex.t;const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,2,32,32,31);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.45,'rgba(255,255,255,.4)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return softTex.t=new T.CanvasTexture(c)}
+function lmY(g,px,pz){return height(g.position.x+px,g.position.z+pz)-g.position.y}
+function lmNear(g,d){const f=camera.position;return Math.abs(f.x-g.position.x)<d&&Math.abs(f.z-g.position.z)<d}
+function lmHawks(g,h){const hg=new T.Group();hg.position.y=h;g.add(hg);const bs=[];
+ for(let i=0;i<3;i++){const r=22+i*7,a=i*2.1,b=mesh([{g:B(.5,.45,1.7),c:0x3a2a1a,p:[0,0,0]},{g:B(3.4,.1,.9),c:0x4a3422,p:[0,.1,-.1]},{g:B(.9,.1,.6),c:0x3a2a1a,p:[0,.05,-1]}]);b.position.set(Math.cos(a)*r,i*3,Math.sin(a)*r);b.rotation.y=-a;hg.add(b);bs.push(b)}
+ anims.push(t=>{if(!lmNear(g,900))return;hg.rotation.y=t*.16;for(let i=0;i<3;i++)bs[i].scale.x=.75+.3*Math.sin(t*2.6+i*1.7)})}
+function lmCamp(g,lx,lz){const y=lmY(g,lx,lz),P=[{g:CO(2.2,2.8,4),c:0xe8dcc0,p:[lx-4,y+1.4,lz],r:[0,Math.PI/4,0]},{g:CO(1.9,2.4,4),c:0xd8ccb0,p:[lx-4,y+1.2,lz+5],r:[0,Math.PI/4,0]}];
+ for(let i=0;i<5;i++){const a=i*1.26;P.push({g:CY(.12,.14,1.6,5),c:0x4a2c14,p:[lx+Math.cos(a)*.4,y+.15,lz+Math.sin(a)*.4],r:[Math.PI/2,a,0]})}
+ for(let i=0;i<8;i++){const a=i*.785;P.push({g:IC(.3,0),c:0x7a7268,p:[lx+Math.cos(a)*1.1,y+.12,lz+Math.sin(a)*1.1]})}
+ P.push({g:CY(.06,.06,1.6,4),c:0x2a2018,p:[lx-.8,y+.8,lz]},{g:CY(.06,.06,1.6,4),c:0x2a2018,p:[lx+.8,y+.8,lz]},{g:CY(.05,.05,1.8,4),c:0x2a2018,p:[lx,y+1.55,lz],r:[0,0,Math.PI/2]},{g:CY(.3,.25,.4,8),c:0x1a1a1a,p:[lx,y+1.05,lz]});
+ g.add(mesh(P));const fl=new T.Mesh(CO(.55,1.3,6),new T.MeshBasicMaterial({color:0xffa030,transparent:true,opacity:.9}));fl.position.set(lx,y+.75,lz);g.add(fl);
+ const w=mkWagon(false);w.root.position.set(lx+6,y,lz-3);w.root.rotation.y=1.2;w.driver.g.visible=false;g.add(w.root);
+ anims.push(t=>{if(!lmNear(g,500))return;fl.scale.set(1+.15*Math.sin(t*13),1+.3*Math.sin(t*9.3)+.15*Math.sin(t*23),1)})}
+// ---- Soda Springs: travertine terraces, steaming pools and Steamboat Geyser ----
+function mkSprings(g,rng,lm){g.position.y-=.6;const PT=[],W2=[],tiers=[[36,0xebdfc4,.8],[28,0xe7cb9c,3],[20.5,0xddb078,5.2],[13.5,0xd69a58,7.4]];
+ tiers.forEach(([r,c,top],i)=>{const h=i?2.2:3.4;PT.push({g:CY(r,r+1.8,h,24),c,p:[0,top-h/2,0]});W2.push({g:CY(r-1.1,r-1.1,.12,24),c:i%2?0x38c8d2:0x2fb8c8,p:[0,top+.03,0]});
+  const r2=i<3?tiers[i+1][0]+1:2;for(let k=0;k<7;k++){const a=rng()*6.28,m=(r+r2)/2;PT.push({g:B(1+rng()*1.4,.1,Math.max(1,r-r2)),c:rng()<.5?0xc97a32:0xb35e24,p:[Math.cos(a)*m,top+.1,Math.sin(a)*m],r:[0,-a+Math.PI/2,0]})}});
+ PT.push({g:CY(3.2,6,4.4,16),c:0xcfa57a,p:[0,9.6,0]},{g:CY(2.8,3.2,.7,16),c:0xb98a58,p:[0,12.1,0]});W2.push({g:CY(2.4,2.4,.12,16),c:0x1f9cb0,p:[0,12.4,0]});
+ {const gx=g.position.x,gz=g.position.z,gy=g.position.y;GRD.push({x:gx,z:gz,R:38,f:(dx,dz)=>{const d=Math.hypot(dx,dz);if(d<2.4)return gy+12.2;if(d<6.2)return gy+lerp(12.4,9.8,(d-2.4)/3.8);for(let i=3;i>=0;i--)if(d<tiers[i][0]+.9)return gy+tiers[i][2];return null}})}
+ const side=[];for(let i=0;i<7;i++){const a=i/7*6.28+rng()*.5,d=44+rng()*14,px=Math.cos(a)*d,pz=Math.sin(a)*d,r=1.8+rng()*2.6,y=lmY(g,px,pz);side.push([px,y,pz]);PT.push({g:CY(r+.9,r+1.6,.6,14),c:0xe6dcc6,p:[px,y+.05,pz]});W2.push({g:CY(r,r,.12,14),c:0x46d6d6,p:[px,y+.38,pz]})}
+ for(let i=0;i<5;i++){const a=rng()*6.28,d=42+rng()*22,px=Math.cos(a)*d,pz=Math.sin(a)*d,y=lmY(g,px,pz),hh=4+rng()*4;PT.push({g:CY(.18,.3,hh,5),c:0xd8d0c0,p:[px,y+hh/2,pz]},{g:CY(.08,.14,2.4,4),c:0xd8d0c0,p:[px+.7,y+hh*.7,pz],r:[0,0,-.9]})}
+ g.add(mesh(PT));const wm=new T.MeshStandardMaterial({vertexColors:true,roughness:.06,metalness:.25,emissive:0x0a4048,transparent:true,opacity:.9});const wmesh=new T.Mesh(merge(W2),wm);g.add(wmesh);
+ const trail=-(lm.side||1)*(lm.off||45);const sg=mkSign('SODA SPRINGS','Steamboat Geyser · stand back!',8);sg.position.set(-20,lmY(g,-20,trail*.92),trail*.92);sg.rotation.y=-Math.PI/2;g.add(sg);
+ // steam
+ const NS=70,sp=new Float32Array(NS*3),sv=[];const vents=[[0,12.4,0],...side,...tiers.map(t=>[t[0]*.8,t[2]+.2,0])];
+ const resetS=i=>{const v=vents[i%vents.length],a=rng()*6.28,rr=i%vents.length>7?rng()*3:rng()*1.5;sp[i*3]=v[0]*(i%vents.length>7?Math.cos(i):1)+Math.cos(a)*rr;sp[i*3+1]=v[1];sp[i*3+2]=(i%vents.length>7?v[0]*Math.sin(i):v[2])+Math.sin(a)*rr;sv[i]=1.5+rng()*2};
+ for(let i=0;i<NS;i++){resetS(i);sp[i*3+1]+=rng()*10}
+ const sgeo=new T.BufferGeometry();sgeo.setAttribute('position',new T.BufferAttribute(sp,3));const steam=new T.Points(sgeo,new T.PointsMaterial({map:softTex(),size:7,transparent:true,opacity:.32,depthWrite:false,color:0xf4f8fa}));g.add(steam);
+ // geyser
+ const NG=180,gp=new Float32Array(NG*3),gv=new Float32Array(NG*3);for(let i=0;i<NG;i++)gp[i*3+1]=-999;
+ const ggeo=new T.BufferGeometry();ggeo.setAttribute('position',new T.BufferAttribute(gp,3));const gm=new T.PointsMaterial({map:softTex(),size:4.6,transparent:true,opacity:.85,depthWrite:false,color:0xffffff});const gpts=new T.Points(ggeo,gm);gpts.frustumCulled=false;g.add(gpts);
+ const G={next:6,on:0,gi:0,launched:0};lm.geyser=G;
+ anims.push((t,dt)=>{if(!lmNear(g,1100))return;dt=Math.min(dt,.05);wm.emissiveIntensity=.8+.35*Math.sin(t*1.7);
+  for(let i=0;i<NS;i++){sp[i*3+1]+=sv[i]*dt;sp[i*3]+=dt*.6;if(sp[i*3+1]>vents[i%vents.length][1]+12)resetS(i)}sgeo.attributes.position.needsUpdate=true;
+  G.next-=dt;if(G.next<0&&!G.on){G.on=6.5;G.launched=0;const f=focusPos(),d=Math.hypot(f.x-g.position.x,f.z-g.position.z);if(d<500){AU.noise(3.2,260,'lowpass',.55*(1-d/500),.6);AU.noise(1.2,900,'bandpass',.25*(1-d/500))}if(d<160)toast('Steamboat Geyser is erupting!')}
+  if(G.on>0){G.on-=dt;const n=G.on>1.5?9:3;for(let k=0;k<n;k++){const i=G.gi++%NG,a=Math.random()*6.28,s=Math.random()*1.4;gp[i*3]=Math.cos(a)*s;gp[i*3+1]=12.4;gp[i*3+2]=Math.sin(a)*s;gv[i*3]=Math.cos(a)*(1+Math.random()*2.5);gv[i*3+1]=30+Math.random()*18*(G.on>1.5?1:.4);gv[i*3+2]=Math.sin(a)*(1+Math.random()*2.5)}
+   if(!G.launched&&mode==='foot'&&!IN&&Math.hypot(P.x-g.position.x,P.z-g.position.z)<5){G.launched=1;P.vy=40;P.ground=false;P.kx+=(Math.random()-.5)*14;P.kz+=(Math.random()-.5)*14;AU.whoosh();toast('WHOOOA! Steamboat Geyser launched you into the sky!','good');S.geyser=(S.geyser||0)+1}
+   if(G.on<=0){G.on=0;G.next=18+Math.random()*14}}
+  for(let i=0;i<NG;i++){if(gp[i*3+1]<-900)continue;gv[i*3+1]-=22*dt;gp[i*3]+=gv[i*3]*dt;gp[i*3+1]+=gv[i*3+1]*dt;gp[i*3+2]+=gv[i*3+2]*dt+dt*2;if(gp[i*3+1]<6)gp[i*3+1]=-999}ggeo.attributes.position.needsUpdate=true});
+ LMI.push({x:g.position.x+side[0][0],z:g.position.z+side[0][2],r:5,label:lbl('drink the fizzy soda water'),act(){if(S.sodaDay===S.day){toast('You already drank so much soda water today that you burp the national anthem.');return}S.sodaDay=S.day;alive().forEach(p=>p.health=Math.min(100,p.health+10));AU.ding();toast('Fizzy, cold and a little like iron. Everybody feels better (+10 health).','good')}});
+ LMI.push({x:g.position.x,z:g.position.z,r:6,label:lbl('stand on the geyser and wait (if you dare)'),act(){toast('You stand right on the crater. The ground rumbles under your boots...');G.next=Math.min(G.next,2.5)}})}
+// ---- Chimney Rock: a towering layered spire ----
+function mkChimney(g,rng,lm){const P=[],cols=[0xc9a27a,0xdcb88e,0xb88e66,0xe6c89e,0xc49670];
+ P.push({g:IC(1,2),c:0xbf9a72,p:[0,-3,0],s:[46,20,46]});
+ for(let i=0;i<8;i++){const r=lerp(15,7.5,i/7);P.push({g:CY(r*.9,r,3.4,11),c:cols[i%5],p:[0,12+i*3.3,0]})}
+ for(let i=0;i<11;i++){const r=lerp(4.8,1.7,i/10);P.push({g:CY(r*.88,r,4.2,8),c:cols[(i+2)%5],p:[(rng()-.5)*.4,40+i*4.1,(rng()-.5)*.4]})}
+ P.push({g:CO(1.5,3.4,7),c:0xa88460,p:[0,86.5,0]});
+ for(let i=0;i<26;i++){const a=rng()*6.28,d=34+rng()*34,px=Math.cos(a)*d,pz=Math.sin(a)*d;P.push({g:IC(1,0),c:rng()<.5?0xb08a64:0xc49a70,p:[px,lmY(g,px,pz)+.4,pz],s:[1.5+rng()*3.4,1+rng()*2.2,1.5+rng()*3.4],r:[rng(),rng()*3,0]})}
+ g.add(mesh(P));{const gx=g.position.x,gz=g.position.z,gy=g.position.y;GRD.push({x:gx,z:gz,R:46,f:(dx,dz)=>{const q=1-(dx*dx+dz*dz)/2116;return q>0?gy-3+20*Math.sqrt(q):null}});addCirc(gx,gz,12.5)}lmHawks(g,96);const tz=-(lm.side||1)*((lm.off||45)-38);lmCamp(g,-30,tz);
+ const sg=mkSign('CHIMNEY ROCK','Visible for 3 days on the trail',8);sg.position.set(-40,lmY(g,-40,tz*1.25),tz*1.25);sg.rotation.y=-Math.PI/2;g.add(sg)}
+// ---- Independence Rock: carve your name ----
+const ROCKNAMES=['ALLISON 1848','CLOOSE WAS HERE','THALIA + KYLIE','OREGON OR BUST','ABBY 48','J. BRIDGER','KEMPS CLASS OR BUST','MARLO','JANA 1848','KAYLA','CARRIE WAS HERE','MARLA 48'];
+function rockTex(extra){const c=document.createElement('canvas');c.width=1024;c.height=384;const x=c.getContext('2d');x.textAlign='center';const L=ROCKNAMES.concat(extra||[]);
+ L.forEach((n,i)=>{const big=extra&&extra.includes(n),col=big?1:i%3,row=big?4:Math.floor(i/3),px=170+col*340+(row%2)*30,py=48+row*70;x.save();x.translate(px,py);x.rotate((((i*37)%11)-5)*.015);x.font=(big?'bold 46px':'bold 30px')+' Georgia, serif';x.fillStyle='rgba(240,230,210,.35)';x.fillText(n,2,2);x.fillStyle=big?'rgba(40,20,8,.95)':'rgba(50,40,30,.8)';x.fillText(n,0,0);x.restore()});
+ const t=new T.CanvasTexture(c);return t}
+function mkDomeExtras(g,lm){const sd=lm.side||1,mat=new T.MeshStandardMaterial({map:rockTex(S&&S.carved?[S.carved]:[]),transparent:true,roughness:1,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4});
+ const pl=new T.Mesh(new T.PlaneGeometry(30,11),mat);pl.position.set(0,8.6,-sd*28.6);pl.rotation.y=sd>0?Math.PI:0;pl.rotateX(-.75);g.add(pl);{const gx=g.position.x,gz=g.position.z,gy=g.position.y;GRD.push({x:gx,z:gz,R:58,f:(dx,dz)=>{const q=1-dx*dx/3364-dz*dz/1024;return q>0?gy+20*Math.sqrt(q):null}})}lm.rockMat=mat;lmHawks(g,60);
+ const fx=g.position.x,fz=g.position.z-sd*33;LMI.push({x:fx,z:fz,r:7,label:lbl('carve your name into Independence Rock'),act(){const n=cleanName((S.party[0]&&S.party[0].name)||netName()).toUpperCase()+' '+(1848);if(S.carved===n){toast('Your name is already carved here, right where everyone can see it.');return}S.carved=n;const m=lm.rockMat;if(m.map)m.map.dispose();m.map=rockTex([n]);m.needsUpdate=true;AU.noise(.5,2400,'bandpass',.3);alive().forEach(p=>p.health=Math.min(100,p.health+5));AU.ding();toast('You chisel "'+n+'" into the granite. It will be there for a hundred years. (+5 health from pure pride)','good')}})}
+// ---- passes: cairn, flag and summit sign ----
+function mkPass(g,rng,lm){const P=[];for(let i=0;i<22;i++)P.push({g:IC(.7+rng()*.7,0),c:rng()<.5?0x8a867c:0x9a968a,p:[(rng()-.5)*3.6*(1-i/26),i*.36,(rng()-.5)*3.6*(1-i/26)]});
+ P.push({g:CY(.09,.12,12,5),c:0xdddddd,p:[4,6,0]});g.add(mesh(P));
+ const flag=new T.Mesh(new T.PlaneGeometry(3.4,2,8,1),new T.MeshStandardMaterial({map:flagTex(),side:T.DoubleSide}));flag.position.set(5.75,11,0);g.add(flag);
+ const fp=flag.geometry.attributes.position,base=fp.array.slice();anims.push(t=>{if(!lmNear(g,600))return;for(let i=0;i<fp.count;i++){const xx=base[i*3];fp.setZ(i,Math.sin(t*5+xx*1.8)*.3*(xx+1.7)/3.4)}fp.needsUpdate=true});
+ const tz=-(lm.side||1)*((lm.off||45)-16),south=lm.name==='South Pass',sg=mkSign(lm.name.toUpperCase(),south?'Continental Divide · 7,412 feet':'Steep timber · rope the wagons down',9);sg.position.set(-6,lmY(g,-6,tz),tz);sg.rotation.y=-Math.PI/2;g.add(sg)}
+// ---- arrival banner: a big title card when you roll up on a landmark or town ----
+const BANSEEN=new Set();let banT=0;
+function lmBanner(t,sub){let e=document.querySelector('#lmBan');if(!e){e=document.createElement('div');e.id='lmBan';document.body.appendChild(e)}e.innerHTML='';const a=document.createElement('b');a.textContent=t;const b=document.createElement('span');b.textContent=sub;e.appendChild(a);e.appendChild(b);e.classList.remove('on');void e.offsetWidth;e.classList.add('on')}
+function updateBanners(dt){banT-=dt;if(banT>0||!game||!S||S.over||IN)return;banT=.6;const f=focusPos();
+ for(const lm of LM){if(lm.type==='river'||lm.type==='finish'||BANSEEN.has(lm.name))continue;if(Math.abs(f.x-lm.x)<260&&Math.abs(f.z-(lm.z||0))<320){BANSEEN.add(lm.name);lmBanner(lm.name.toUpperCase(),'Mile '+lm.mile+(lm.type==='fort'?' · trading fort':lm.type==='town'?' · outfitting town':' · landmark'))}}
+ for(const t of TOWNS){if(BANSEEN.has('T'+t.name))continue;if(Math.abs(f.x-t.x)<t.hx+20&&Math.abs(f.z-t.z)<70){BANSEEN.add('T'+t.name);lmBanner(t.name.toUpperCase(),'Pop. '+(40+TIDX(t)*37%300)+(t.club?' · home of '+t.club.n:''))}}}
+{const _ut=updateTowns;updateTowns=function(dt){_ut(dt);updateBanners(dt)}}
+{const _dt4=dayTick;dayTick=function(how){_dt4(how);if(S&&S.fresh>0)S.fresh--}}
+
+/* ===== Online through the Claude page itself (rooms) + shared in-game leaderboard (db) ===== */
+const KC={room:null,db:null,user:null,uid:null,ready:0,inClaude:!!(window.claude&&typeof window.claude.use==='function'),live:[],lobbyIv:0};
+function kcInit(){if(!KC.inClaude){KC.ready=7;return}
+ const use=n=>{try{return Promise.resolve(window.claude.use(n)).catch(()=>null)}catch(e){return Promise.resolve(null)}};
+ use('room').then(r=>{KC.room=r||null;KC.ready|=1;if(r)kcLobbyRoom();kcNote()});
+ use('db').then(d=>{KC.db=d||null;KC.ready|=2});
+ use('user').then(async u=>{KC.user=u||null;if(u)try{KC.uid=await u.id()}catch(e){}KC.ready|=4})}
+function kcNote(){const e=document.querySelector('#netNote');if(e)e.textContent=netNoteText()}
+function netNoteText(){if(KC.room)return 'Online runs through this Claude page itself, so there is no outside game server for a school network to block. Your friends just need this game shared with them on Claude.';
+ if(KC.inClaude&&!(KC.ready&1))return 'Connecting to Claude online rooms...';
+ if(KC.inClaude)return 'Claude online rooms are not available for you right now (you may need to be signed in to Claude). Trying direct connections instead, which some networks block.';
+ return 'On this copy, online play connects players directly (WebRTC), and some school networks block that. If it fails, play from the Claude link instead: there, online runs through Claude and works on school Wi-Fi.'}
+// --- lobby presence: who is playing right now, and on which server ---
+function kcLobbyRoom(){const r=KC.room;if(!r)return;
+ r.onPeers(ch=>{KC.live=ch.peers.filter(p=>!p.sameTab&&p.kind==='viewer').map(p=>p.presence||{});kcLive()},()=>{KC.live=[];kcLive()});
+ const beat=()=>{const ing=typeof game!=='undefined'&&game&&S&&!S.over;r.presence({n:netName(),c:NET.on&&NET.tr==='room'?NET.code:'',mi:ing?curMile():0,or:ing&&S.oregon?1:0}).catch(()=>{})};
+ beat();KC.lobbyIv=setInterval(beat,4000)}
+function kcCodes(){const m={};for(const p of KC.live){const c=String(p.c||'').toUpperCase();if(!/^[A-Z0-9]{5}$/.test(c))continue;(m[c]=m[c]||[]).push(cleanName(p.n))}return m}
+function kcLive(){let e=document.querySelector('#liveNow');const b=document.querySelector('#bNet');if(!e&&b){e=document.createElement('div');e.id='liveNow';e.className='small livenow';b.insertAdjacentElement('afterend',e)}
+ if(e){const n=KC.live.length,cs=Object.keys(kcCodes()).length;e.textContent=n?(n+' other pioneer'+(n>1?'s':'')+' playing right now'+(cs?' · '+cs+' open server'+(cs>1?'s':''):'')):'';e.hidden=!n}
+ if(document.querySelector('#netBtns')&&!NET.on)netLobbyBtns()}
+// --- farm packing (presence is capped at 4 KB) ---
+function farmEnc(f){const K=Object.keys(FI);let s='';for(const o of farmOK(f)){const t=K.indexOf(o.k).toString(36)+'.'+o.c.toString(36)+'.'+o.r.toString(36)+'.'+o.rot;if(s.length+t.length>2300)break;s+=(s?',':'')+t}return s}
+function farmDec(s){const K=Object.keys(FI);return String(s||'').split(',').filter(Boolean).slice(0,260).map(t=>{const a=t.split('.');return {k:K[parseInt(a[0],36)],c:parseInt(a[1],36),r:parseInt(a[2],36),rot:a[3]==='1'?1:0}})}
+// --- room transport ---
+function netStartRoom(host,code){netLeave(true);NET.name=netName();LS.set('kc_name',NET.name);NET.loading=1;netStatus(host?'Starting server '+code+'...':'Joining server '+code+'...');
+ const to=setTimeout(()=>{if(NET.loading&&!NET.on){NET.loading=0;netStatus('Could not reach Claude online rooms. Try again in a moment.','bad')}},12000);
+ KC.room.join('kc-'+code.toLowerCase()).then(nr=>{clearTimeout(to);if(!NET.loading){nr.leave().catch(()=>{});return}
+  NET.tr='room';NET.nr=nr;NET.code=code;NET.host=host?1:0;NET.seq=0;NET.evq=[];NET.seen={};NET.pf={};NET.loading=0;
+  NET.unsub=nr.onPeers(netPeers,()=>{if(NET.nr===nr){toast('Lost the online connection.','bad');netLeave(true)}});
+  netUp();
+  if(host)netStatus('Server is up! Tell your friends the code: '+code,'good');
+  else{netStatus('Joined server '+code+'!','good');
+   setTimeout(()=>{if(NET.nr!==nr)return;const o=nr.peers().filter(p=>!p.sameTab&&p.kind==='viewer');if(o.length>=NETMAX){netStatus('That server is full ('+NETMAX+' players).','bad');toast('Server '+code+' is full.','bad');netLeave(true);return}
+    if(!o.length){netStatus('Nobody is on server '+code+' yet. Double-check the code, or wait for your friends.','bad');toast('Nobody is on server '+code+' yet.','')}},5000);
+   setTimeout(()=>{if(NET.nr!==nr||NET.host||NET.plot)return;const used=new Set([0,...Object.values(NET.R).map(r=>r.plot|0)]);let i=1;while(used.has(i)&&i<8)i++;if(i<8){setPlot(i);toast('You own Lot '+(i+1)+' in Oregon, right next to your friends.','good')}},7000)}
+ }).catch(e=>{clearTimeout(to);NET.loading=0;const c=e&&e.code;netStatus(c==='not_permitted'?'Online rooms are not allowed for your account on this page.':c==='limit_reached'?'Too many rooms open. Close other game tabs and try again.':'Could not join the online room. Try again in a moment.','bad')})}
+function netPeers(ch){for(const p of ch.peers)if(p.sameTab){NET.me=p.peer;break}
+ for(const p of ch.left){if(p.sameTab)continue;const r=NET.R[p.peer];if(r){toast(r.n+' left the server.');netDrop(p.peer)}delete NET.seen[p.peer];delete NET.pf[p.peer]}
+ for(const p of ch.joined.concat(ch.updated)){if(p.sameTab||p.kind!=='viewer')continue;try{netPres(p)}catch(e){}}
+ if(document.querySelector('#netBtns'))netLobbyBtns()}
+function netPres(p){const id=p.peer,pr=p.presence||{},ev=Array.isArray(pr.ev)?pr.ev.slice(-12):[];
+ if(!(id in NET.seen)){NET.seen[id]=0;for(const e of ev){const q=netNum(e&&e.q)|0;if(q>NET.seen[id])NET.seen[id]=q;if(e&&e.t==='plot'&&e.to===NET.me)netData(e,null,id)}}
+ else for(const e of ev){const q=netNum(e&&e.q)|0;if(q>NET.seen[id]){NET.seen[id]=q;netData(e,null,id)}}
+ if(pr.st&&typeof pr.st==='object'){const fresh=!NET.R[id];netData(Object.assign({},pr.st,{t:'st'}),null,id);
+  if(fresh&&NET.R[id]){toast(NET.R[id].n+' joined the server!','good');NET.farmForce=1;
+   if(NET.host){const used=new Set([0,...Object.values(NET.asg)]);let i=1;while(used.has(i)&&i<8)i++;if(i>7)i=0;NET.asg[id]=i;netSend({t:'plot',to:id,i});netSend({t:'roster',kd:NET.kd})}}}
+ if(typeof pr.f==='string'&&NET.R[id]&&pr.f+'|'+pr.fp!==NET.pf[id]){NET.pf[id]=pr.f+'|'+pr.fp;netFarm(NET.R[id],farmDec(pr.f),pr.fp)}}
+{const _ns=netSend;netSend=function(o){if(NET.tr!=='room')return _ns(o);const nr=NET.nr;if(!nr)return;
+ if(o.t==='st'){const s=Object.assign({},o);delete s.t;delete s.id;nr.presence({st:s}).catch(()=>{});return}
+ if(o.t==='farm'){nr.presence({f:farmEnc(o.f),fp:o.pl|0}).catch(()=>{});return}
+ if(o.t==='bye')return;
+ const e=Object.assign({},o,{q:++NET.seq});delete e.id;NET.evq.push(e);if(NET.evq.length>10)NET.evq.shift();nr.presence({ev:NET.evq}).catch(()=>{})}}
+{const _nl=netLeave;netLeave=function(q){const nr=NET.nr;if(nr){try{NET.unsub&&NET.unsub()}catch(e){}NET.unsub=null;NET.nr=null;nr.leave().catch(()=>{})}NET.tr='';_nl(q)}}
+{const _st=netStart;netStart=function(host,code,tries){if(KC.room)return netStartRoom(host,code);return _st(host,code,tries)}}
+{const _lb=netLobbyBtns;netLobbyBtns=function(){_lb();const b=document.querySelector('#netBtns');if(!b||NET.on)return;const m=kcCodes(),ks=Object.keys(m);if(!ks.length)return;
+ const d=document.createElement('div');d.className='livelist';const h=document.createElement('p');h.className='small';h.textContent='Servers open right now:';d.appendChild(h);
+ for(const c of ks.slice(0,6)){const bt=document.createElement('button');bt.className='btn g';bt.textContent='Join '+c+' ('+m[c].slice(0,3).join(', ')+(m[c].length>3?' +'+(m[c].length-3):'')+')';bt.onclick=()=>{const n=document.querySelector('#netName');if(n)NET.name=cleanName(n.value);netJoin(c)};d.appendChild(bt)}
+ b.appendChild(d)}}
+// --- shared leaderboard (best score per player) ---
+function kcTO(p,ms){return Promise.race([p,new Promise((_,j)=>setTimeout(()=>j({code:'timeout'}),ms))])}
+async function dbTop(){const s=await kcTO(KC.db.collection('scores').orderBy('s','desc').limit(60).get(),10000);return cleanLB(s.docs.map(d=>d.data()))}
+async function dbPost(en){if(!KC.uid)throw {code:'noid'};const ref=KC.db.doc('scores/'+KC.uid),cur=await kcTO(ref.get(),10000),old=cur.exists?cur.data():null;
+ const row={n:cleanName(en.n),s:Math.round(en.s),e:String(en.e||'').replace(/[<>]/g,'').slice(0,60),d:en.d|0,m:en.m|0,h:en.h?1:0,t:en.t};
+ if(!old||!(+old.s>=row.s)||old.n!==row.n&&+old.s===row.s)await kcTO(ref.set(!old||row.s>+old.s?row:Object.assign({},old,{n:row.n})),10000);
+ else en.notBest=+old.s;return dbTop()}
+{const _g=lbGet,_p=lbPost;lbGet=async function(){if(KC.db)return dbTop();if(KC.inClaude&&!LB_URL)throw new Error(KC.ready&2?'signin':'wait');return _g()};
+ lbPost=async function(en){if(KC.db)return dbPost(en);return _p(en)}}
+function lbFail(e,posting){const c=e&&(e.code||e.message);
+ if(c==='invalid_argument')return 'Saved on this computer. Your access to this game on Claude is view-only, so it can\'t post. Ask whoever shared it to make you a Contributor.';
+ if(c==='signin')return posting?'Saved on this computer. Sign in to Claude to post to the online scoreboard.':'Sign in to Claude to see the online scoreboard. Here are the scores from this computer.';
+ if(c==='wait')return posting?'Saved on this computer. The online scoreboard is still connecting; try again in a few seconds.':'The online scoreboard is still connecting. Open it again in a few seconds.';
+ if(c==='quota_exceeded')return 'Saved on this computer. The online scoreboard is full right now.';
+ if(!KC.inClaude&&!LB_URL)return posting?'Saved on this computer. The online scoreboard lives in the Claude version of the game.':'The online scoreboard lives in the Claude version of the game. Here are the scores from this computer.';
+ return posting?'Saved on this computer. The online scoreboard couldn\'t be reached.':'The online scoreboard can\'t be reached right now. Here are the scores from this computer.'}
+kcInit();
+
 function buildTowns(){TOWNS.forEach(buildTown)}
 function buildTown(t){const g=new T.Group(),rr=mulberry(t.seed*977),y=t.base,s=t.side,th=TTH[t.name]||TTH0;t.g=g;landGroup.add(g);
  const at=(o,x,z,ry)=>{o.position.set(x,height(x,z)-.15,z);o.rotation.y=ry||0;g.add(o);return o};
@@ -2196,12 +2363,12 @@ function buildTown(t){const g=new T.Group(),rr=mulberry(t.seed*977),y=t.base,s=t
  slots.forEach((sl,i)=>{const [dx,rs]=sl,bx=t.x+dx,bz=t.z+rs*17,ry=rs<0?0:Math.PI,dz=t.z+rs*7.6;
   if(i>=kinds.length){const pg=mesh([...mkProps(rr,7,9),{g:B(4,.5,2),c:0xb09060,p:[0,.25,0]},{g:B(4,.5,2),c:0xa08050,p:[.3,.75,0],r:[0,.2,0]}]);at(pg,bx,bz,ry);return}
   const k=kinds[i],d=TB[k],sn=shopName(k,TIDX(t),kinds.slice(0,i).filter(x=>x===k).length),wc=tintC(d[2],th.tint,.45);const b=mkShop(sn,d[1],wc,th.trim);shopStyle(b,(TIDX(t)*3+i*(TIDX(t)%3+1))%5,wc,th.trim,rr);if(th.mtn)b.add(mesh([{g:B(11.3,.4,8.3),c:SNOWC,p:[0,5.2,0]},{g:B(11.9,.35,.8),c:SNOWC,p:[0,8.4,4.1]},{g:B(11.8,.3,3.3),c:SNOWC,p:[0,3.9,5.8]}]));at(b,bx,bz,ry);townAct(t,k,bx,dz,regShop(b,bx,bz,ry,k,sn,{sub:d[1],town:t,price:Math.round((1+t.mile/1871*1.3)*100)/100}))});
- {t.club=CLUBS[TIDX(t)%5];const h=mkDanceHall(t.club);at(h,t.x,t.z+s*20,s<0?0:Math.PI);addTI(t,t.x,t.z+s*8.5,'go into '+t.club.n+' dance hall',()=>enterDance(t),5)}
+ {t.club=CLUBS[TIDX(t)%5];const h=mkDanceHall(t.club);at(h,t.x,t.z+s*20,s<0?0:Math.PI);addBld(t.x,t.z+s*20,s<0?0:Math.PI,11.1,8.4);addTI(t,t.x,t.z+s*8.5,'go into '+t.club.n+' dance hall',()=>enterDance(t),5)}
  const ex=t.x-t.hx+6,fx=t.x+t.hx-6;
- {const c=mkChurch();at(c,ex,t.z,Math.PI/2);t.bell=c.userData.bell;addTI(t,ex+8.6,t.z,'ring the church bell',()=>ringBell(t),4.5)}
+ {const c=mkChurch();at(c,ex,t.z,Math.PI/2);addBld(ex,t.z,Math.PI/2,5.1,7.9);t.bell=c.userData.bell;addTI(t,ex+8.6,t.z,'ring the church bell',()=>ringBell(t),4.5)}
  if(t.port!==undefined){const b=mkShop('HARBOR MASTER','Boats · Fishing · River news',0x5a6a7a);at(b,fx,t.z,-Math.PI/2);regShop(b,fx,t.z,-Math.PI/2,'harbor',t.name+' Harbor Master',{sub:'Boats · Fishing · River news',town:t,main:['talk to the harbor master',()=>harborAct(t)]});buildPort(t,g);if(t.mine){const m=mkMine();at(m,t.x-40,t.z+s*34,s<0?0:Math.PI)}}
  else if(t.mine){const m=mkMine();at(m,fx,t.z,-Math.PI/2);addTI(t,fx-3,t.z,'dig for gold in the mine',()=>digGold(t),4.5)}
- else{const h=mkHaunted();at(h,fx,t.z,-Math.PI/2);t.win2=h.userData.win;addTI(t,fx-6,t.z,'creep into the old house',()=>haunted(t,fx-5,t.z),4.5)}
+ else{const h=mkHaunted();at(h,fx,t.z,-Math.PI/2);addBld(fx,t.z,-Math.PI/2,5.1,4.7);t.win2=h.userData.win;addTI(t,fx-6,t.z,'creep into the old house',()=>haunted(t,fx-5,t.z),4.5)}
  const wm=mkWindmill();at(wm,t.x-60,t.z-s*36);t.rot=wm.userData.rot;at(mkTower(),t.x+66,t.z+s*36);
  at(mkWell(),t.x+20,t.z+s*1.5);addTI(t,t.x+20,t.z+s*1.5,'toss a coin in the wishing well ($1)',()=>wishWell(t),3);
  const bd=mkBoard();at(bd,t.x-9,t.z-s*8,s<0?0:Math.PI);addTI(t,t.x-9,t.z-s*6.5,'read the wanted posters',wanted,3);
@@ -2500,7 +2667,7 @@ function harborAct(t){const r=RIVERS[t.port];pop(t.name+' Harbor Master',`<p>A g
 const SHOPREG=[];
 function regShop(g,x,z,ry,kind,name,o){const r=Object.assign({g,x,z,ry,kind,name,key:name+'@'+Math.round(x)},o||{});r.fx=Math.sin(ry);r.fz=Math.cos(ry);r.px=Math.cos(ry);r.pz=-Math.sin(ry);
  r.dx=x+r.fx*6.6;r.dz=z+r.fz*6.6;r.bx=r.dx+r.px*2.6;r.bz=r.dz+r.pz*2.6;
- r.itDoor={x:r.dx,z:r.dz,label:lbl('go inside '+name),act:()=>enterShop(r)};r.itBell={x:r.bx,z:r.bz,label:lbl('ring the doorbell and RUN (ding-dong ditch)'),act:()=>dingDong(r)};SHOPREG.push(r);return r}
+ addBld(x,z,ry,5.65,4.35);r.itDoor={x:r.dx,z:r.dz,label:lbl('go inside '+name),act:()=>enterShop(r)};r.itBell={x:r.bx,z:r.bz,label:lbl('ring the doorbell and RUN (ding-dong ditch)'),act:()=>dingDong(r)};SHOPREG.push(r);return r}
 function nearShopInter(px,pz,bd){let b=null;for(const r of SHOPREG){if(Math.abs(px-r.x)>16||Math.abs(pz-r.z)>16)continue;let d=Math.hypot(r.bx-px,r.bz-pz);if(d<1.7&&d<bd){bd=d;b=r.itBell}d=Math.hypot(r.dx-px,r.dz-pz);if(d<3.2&&d<bd){bd=d;b=r.itDoor}}return b?{it:b,d:bd}:null}
 const titleCase=s=>s.split(' ').map(w=>w[0]+w.slice(1).toLowerCase()).join(' ');
 const KM=['Ezra','Otis','Cyrus','Amos','Gus','Wade','Rufus','Jeb','Virgil','Homer','Silas','Eli'],KF=['Mabel','Winnie','Hattie','Pearl','Ida','Etta','Opal','Nell','Flora','Birdie','Clara','Lottie'];
@@ -2726,11 +2893,11 @@ const localLB=()=>cleanLB(LS.get(LBL,[]));
 function saveLocal(en){const a=localLB();a.push(en);LS.set(LBL,cleanLB(a))}
 function lbRows(list,me){return `<div class="lb">${list.length?list.slice(0,25).map((e,i)=>`<div class="${me&&e.t===me.t&&e.n===me.n?'me':''}"><span>${i+1}</span><span>${esc(e.n)} <span class="small">· ${esc(e.e)}${e.h?' · Hard':''} · ${e.m} mi</span></span><b>${e.s.toLocaleString()}</b></div>`).join(''):'<p class="small">No scores yet. Be the first!</p>'}</div>`}
 function showBoard(me,after){pop('Scoreboard',`<p class="small" id="lbStat">Loading scores from everyone who has played...</p><div id="lbOn"></div><h3 class="rye" style="margin-top:14px;color:var(--acc)">On this computer</h3>${lbRows(localLB(),me)}`,[{t:after?'Play again':'Close',f:after}],{wide:true,onOpen:async m=>{
- const st=m.querySelector('#lbStat');try{const a=await lbGet();if(!st.isConnected)return;st.textContent=`Top scores from everyone who has played (${a.length} posted):`;m.querySelector('#lbOn').innerHTML=lbRows(a,me)}catch(e){if(st.isConnected)st.textContent=LB_URL?'The online scoreboard can\'t be reached right now (some school networks block it). Here are the scores from this computer.':'The online scoreboard isn\'t switched on yet. Here are the scores from this computer.'}}})}
+ const st=m.querySelector('#lbStat');try{const a=await lbGet();if(!st.isConnected)return;st.textContent=KC.db?`Online scoreboard: best run of every player (${a.length} so far)`:`Top scores from everyone who has played (${a.length} posted):`;m.querySelector('#lbOn').innerHTML=lbRows(a,me)}catch(e){if(st.isConnected)st.textContent=lbFail(e,0)}}})}
 function runEntry(score,ending){return {n:LS.get('kc_name',null)||S.party[0].name,s:score,e:ending,d:S.day-S.startDay,m:curMile(),h:S.hard?1:0,t:Date.now()}}
 function postBox(en){return `<div class="postb"><label class="f">Your name on the scoreboard<input id="lbName" maxlength="16" value="${esc(en.n)}"></label><button class="btn" id="lbPost">Post my score</button><div class="small" id="lbMsg"></div></div>`}
 function bindPost(m,en){const b=m.querySelector('#lbPost');if(!b)return;b.onclick=async()=>{if(en.posted)return;en.posted=1;en.n=cleanName(m.querySelector('#lbName').value);LS.set('kc_name',en.n);saveLocal(en);b.disabled=true;const msg=m.querySelector('#lbMsg');msg.textContent='Posting...';
- try{const a=await lbPost(en);const rank=a.findIndex(e=>e.t===en.t&&e.n===en.n)+1;msg.textContent=rank?`Posted! You're #${rank} out of ${a.length} on the scoreboard.`:'Posted!';AU.ding()}catch(e){msg.textContent=LB_URL?'Saved on this computer. The online scoreboard couldn\'t be reached.':'Saved on this computer.'}}}
+ try{const a=await lbPost(en);const rank=a.findIndex(e=>e.t===en.t&&e.n===en.n)+1;msg.textContent=en.notBest?`Your best online score is still ${en.notBest.toLocaleString()}, so it stays up there. Beat it next time!`:rank?`Posted! You're #${rank} out of ${a.length} on the scoreboard.`:'Posted!';AU.ding()}catch(e){msg.textContent=lbFail(e,1)}}}
 function runScore(){const ex=(S.pranks||0)*25+(S.danced||0)*50+(S.allisonNight?300:0)+(S.danceChamp?500:0)+(S.reidBeat?1000:0)+(S.ironclaw?1500:0)+(S.kills||0)*10+achN()*100;return Math.round((curMile()*2+ex)*(S.mult||1))}
 /* ================= ACHIEVEMENTS ================= */
 const ACH=[['hunter','Hunter','Shoot your first animal',()=>S.kills>=1],['biggame','Big Game Hunter','Shoot 10 animals',()=>S.kills>=10],['sniper','Sharpshooter','Buy a sniper rifle',()=>S.sniper],
