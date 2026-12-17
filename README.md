@@ -11,6 +11,10 @@ An open-world 3D covered-wagon survival game on the 1848 trail from Missouri to 
 - Hunting with lock-on and a scoped sniper rifle.
 - River crossings and fishing.
 - Shops all along the trail and eighteen explorable towns, each with its own look, landmark and houses you can knock on: saloons, banks, haunted houses, gold mines and hidden chests.
+- Every town has its own shop names, a different mix of shops, its own street features (boardwalks, lamps, banners, gates, markets, corrals, cemeteries) and its own dance hall: Abby's, Allison's, Marlo's, Carrie's or Jana's.
+- Shops that matter: custom haircuts and beards at the barber, outfits and coats at the tailor, rifle upgrades at the gunsmith, cures at the doctor. Friends online see your look.
+- Rob banks and stores for loot and a big bounty.
+- Oregon online: 8 lots side by side for you and your friends, a huge Oregon City with 22 shops and 3 banks, and deep woods full of elk, moose and bears.
 - Telluride and Snowbird: snowy mountain towns with a gondola, a ski tram and a lodge.
 - Shoot townsfolk if you dare: they get back up, but you get a bounty and the sheriff's posse comes after you. Pay it off at any jail.
 - A real bank account: deposit, withdraw, earn interest, take a loan.
